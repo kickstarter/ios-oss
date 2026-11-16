@@ -53,23 +53,6 @@ public extension UIAlertController {
     return preferredStyle == .actionSheet && AppEnvironment.current.device.userInterfaceIdiom == .pad
   }
 
-  static func alertController(forError error: AlertError) -> UIAlertController {
-    switch error {
-    case let .genericError(message):
-      return self.genericError(message)
-    case .facebookTokenFail:
-      return self.facebookTokenFail()
-    case let .facebookLoginAttemptFail(error):
-      return self.facebookLoginAttemptFail(error)
-    case let .genericFacebookError(envelope):
-      return self.genericFacebookError(envelope)
-    case let .facebookConnectAccountTaken(envelope):
-      return self.facebookConnectAccountTaken(envelope)
-    case let .facebookConnectEmailTaken(envelope):
-      return self.facebookConnectEmailTaken(envelope)
-    }
-  }
-
   static func genericError(_ message: String) -> UIAlertController {
     let alertController = UIAlertController(
       title: Strings.general_error_oops(),
