@@ -9,7 +9,6 @@ public enum KSRButtonStyle: KSRButtonStyleConfiguration, CaseIterable {
   case outlined
   case outlinedDestructive
   case borderlessDestructive
-  case facebook
 
   public var backgroundColor: UIColor {
     switch self {
@@ -17,8 +16,6 @@ public enum KSRButtonStyle: KSRButtonStyleConfiguration, CaseIterable {
     case .green: Colors.Background.Action.primary.uiColor()
     case .filledInverted: Colors.Background.Surface.primary.uiColor()
     case .filledDestructive: Colors.Background.Danger.bold.uiColor()
-    case .facebook:
-      LegacyColors.Facebook.primary.uiColor()
     default: .clear
     }
   }
@@ -29,7 +26,6 @@ public enum KSRButtonStyle: KSRButtonStyleConfiguration, CaseIterable {
     case .green: Colors.Background.Action.Primary.pressed.uiColor()
     case .filledDestructive: Colors.Background.Danger.Bold.pressed.uiColor()
     case .borderlessDestructive, .outlinedDestructive: Colors.Background.Accent.Red.subtle.uiColor()
-    case .facebook: LegacyColors.Facebook.pressed.uiColor()
     default: Colors.Background.Inverse.pressed.uiColor()
     }
   }
@@ -40,14 +36,13 @@ public enum KSRButtonStyle: KSRButtonStyleConfiguration, CaseIterable {
     case .green: Colors.Background.Action.Primary.disabled.uiColor()
     case .filledInverted: Colors.Background.Inverse.disabled.uiColor()
     case .filledDestructive: Colors.Background.Danger.disabled.uiColor()
-    case .facebook: LegacyColors.Facebook.disabled.uiColor()
     default: .clear
     }
   }
 
   public var titleColor: UIColor {
     switch self {
-    case .filled, .green, .facebook, .filledDestructive: Colors.Text.Inverse.primary.uiColor()
+    case .filled, .green, .filledDestructive: Colors.Text.Inverse.primary.uiColor()
     case .filledInverted, .borderless, .outlined: Colors.Text.primary.uiColor()
     case .outlinedDestructive, .borderlessDestructive: Colors.Text.Accent.red.uiColor()
     }
@@ -67,7 +62,6 @@ public enum KSRButtonStyle: KSRButtonStyleConfiguration, CaseIterable {
     case .filledInverted, .borderless, .outlined: Colors.Text.disabled.uiColor()
     case .filledDestructive: Colors.Text.Accent.Red.Inverse.disabled.uiColor()
     case .outlinedDestructive, .borderlessDestructive: Colors.Text.Accent.Red.disabled.uiColor()
-    case .facebook: self.titleColor.mixLighter(0.35)
     }
   }
 
@@ -111,7 +105,7 @@ public enum KSRButtonStyle: KSRButtonStyleConfiguration, CaseIterable {
 
   public var buttonConfiguration: UIButton.Configuration {
     switch self {
-    case .filled, .green, .filledDestructive, .facebook: .filled()
+    case .filled, .green, .filledDestructive: .filled()
     case .outlined, .outlinedDestructive: .bordered()
     case .filledInverted, .borderless, .borderlessDestructive: .borderless()
     }
