@@ -77,10 +77,6 @@ public struct Service: ServiceType {
     )
   }
 
-  public func facebookConnect(facebookAccessToken token: String) -> SignalProducer<User, ErrorEnvelope> {
-    return request(.facebookConnect(facebookAccessToken: token))
-  }
-
   public func addImage(file fileURL: URL, toDraft draft: UpdateDraft)
     -> SignalProducer<UpdateDraft.Image, ErrorEnvelope> {
     return request(Route.addImage(fileUrl: fileURL, toDraft: draft))
@@ -822,11 +818,6 @@ public struct Service: ServiceType {
     return request(.login(email: email, password: password, code: code))
   }
 
-  public func login(facebookAccessToken: String, code: String?) ->
-    SignalProducer<AccessTokenEnvelope, ErrorEnvelope> {
-    return request(.facebookLogin(facebookAccessToken: facebookAccessToken, code: code))
-  }
-
   public func markAsRead(messageThread: MessageThread) -> SignalProducer<MessageThread, ErrorEnvelope> {
     return request(.markAsRead(messageThread))
   }
@@ -880,11 +871,6 @@ public struct Service: ServiceType {
     return GraphQL.shared.client
       .perform(mutation: GraphAPI.SignInWithAppleMutation(input: GraphAPI.SignInWithAppleInput.from(input)))
       .flatMap(SignInWithAppleEnvelope.producer(from:))
-  }
-
-  public func signup(facebookAccessToken token: String, sendNewsletters: Bool) ->
-    SignalProducer<AccessTokenEnvelope, ErrorEnvelope> {
-    return request(.facebookSignup(facebookAccessToken: token, sendNewsletters: sendNewsletters))
   }
 
   public func updateBacking(input: UpdateBackingInput)

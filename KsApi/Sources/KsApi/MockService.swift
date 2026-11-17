@@ -59,9 +59,6 @@
 
     fileprivate let triggerThirdPartyEventResult: Result<EmptyResponseEnvelope, ErrorEnvelope>?
 
-    fileprivate let facebookConnectResponse: User?
-    fileprivate let facebookConnectError: ErrorEnvelope?
-
     fileprivate let fetchGraphQLResponses: [(any GraphQLQuery.Type, any GraphAPI.SelectionSet)]?
 
     fileprivate let fetchActivitiesResponse: [Activity]?
@@ -262,8 +259,6 @@
       deletePaymentMethodResult: Result<DeletePaymentMethodEnvelope, ErrorEnvelope>? = nil,
       triggerThirdPartyEventResult: Result<EmptyResponseEnvelope, ErrorEnvelope>? = nil,
       clearUserUnseenActivityResult: Result<ClearUserUnseenActivityEnvelope, ErrorEnvelope>? = nil,
-      facebookConnectResponse: User? = nil,
-      facebookConnectError: ErrorEnvelope? = nil,
       fetchGraphQLResponses: [(any GraphQLQuery.Type, any GraphAPI.SelectionSet)]? = nil,
       fetchActivitiesResponse: [Activity]? = nil,
       fetchActivitiesError: ErrorEnvelope? = nil,
@@ -403,9 +398,6 @@
       self.deletePaymentMethodResult = deletePaymentMethodResult
 
       self.triggerThirdPartyEventResult = triggerThirdPartyEventResult
-
-      self.facebookConnectResponse = facebookConnectResponse
-      self.facebookConnectError = facebookConnectError
 
       self.fetchGraphQLResponses = fetchGraphQLResponses
 
@@ -639,22 +631,6 @@
         .CancelBackingMutation(input: GraphAPI.CancelBackingInput(id: input.backingId))
 
       return client.performWithResult(mutation: mutation, result: self.cancelBackingResult)
-    }
-
-    internal func facebookConnect(facebookAccessToken _: String)
-      -> SignalProducer<User, ErrorEnvelope> {
-      if let response = facebookConnectResponse {
-        return SignalProducer(value: response)
-      } else if let error = facebookConnectError {
-        return SignalProducer(error: error)
-      }
-
-      return SignalProducer(
-        value:
-        User.template
-          |> \.id .~ 1
-          |> \.facebookConnected .~ true
-      )
     }
 
     public func createAttributionEvent(input: GraphAPI.CreateAttributionEventInput) ->
@@ -1527,21 +1503,6 @@
       return SignalProducer(value: AccessTokenEnvelope(accessToken: "deadbeef", user: .template))
     }
 
-    internal func login(facebookAccessToken _: String, code _: String?) ->
-      SignalProducer<AccessTokenEnvelope, ErrorEnvelope> {
-      if let error = loginError {
-        return SignalProducer(error: error)
-      } else if let accessTokenEnvelope = loginResponse {
-        return SignalProducer(value: accessTokenEnvelope)
-      } else if let resendCodeResponse = resendCodeResponse {
-        return SignalProducer(error: resendCodeResponse)
-      } else if let resendCodeError = resendCodeError {
-        return SignalProducer(error: resendCodeError)
-      }
-
-      return SignalProducer(value: AccessTokenEnvelope(accessToken: "deadbeef", user: .template))
-    }
-
     internal func markAsRead(messageThread: MessageThread)
       -> SignalProducer<MessageThread, ErrorEnvelope> {
       return SignalProducer(value: messageThread)
@@ -1620,22 +1581,6 @@
 
       return client
         .performWithResult(mutation: mutationSignInWithApple, result: self.signInWithAppleResult)
-    }
-
-    internal func signup(facebookAccessToken _: String, sendNewsletters _: Bool) ->
-      SignalProducer<AccessTokenEnvelope, ErrorEnvelope> {
-      if let error = signupError {
-        return SignalProducer(error: error)
-      } else if let accessTokenEnvelope = signupResponse {
-        return SignalProducer(value: accessTokenEnvelope)
-      }
-      return SignalProducer(
-        value:
-        AccessTokenEnvelope(
-          accessToken: "deadbeef",
-          user: .template
-        )
-      )
     }
 
     internal func updateProjectNotification(_ notification: ProjectNotification)
@@ -1867,8 +1812,6 @@
             changePaymentMethodResult: $1.changePaymentMethodResult,
             deletePaymentMethodResult: $1.deletePaymentMethodResult,
             clearUserUnseenActivityResult: $1.clearUserUnseenActivityResult,
-            facebookConnectResponse: $1.facebookConnectResponse,
-            facebookConnectError: $1.facebookConnectError,
             fetchActivitiesResponse: $1.fetchActivitiesResponse,
             fetchActivitiesError: $1.fetchActivitiesError,
             fetchBackingResponse: $1.fetchBackingResponse,
