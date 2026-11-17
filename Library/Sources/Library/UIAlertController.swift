@@ -1,9 +1,7 @@
-import FacebookLogin
 import Foundation
 import KsApi
 import Library
-import class UIKit.UIAlertAction
-import class UIKit.UIAlertController
+import UIKit
 
 public extension UIAlertController {
   static func alert(
@@ -215,95 +213,6 @@ public extension UIAlertController {
     alertController.addAction(
       UIAlertAction(
         title: Strings.Got_it(),
-        style: .cancel,
-        handler: nil
-      )
-    )
-
-    return alertController
-  }
-
-  static func facebookTokenFail() -> UIAlertController {
-    let alertController = UIAlertController(
-      title: Strings.login_tout_errors_facebook_invalid_token_title(),
-      message: Strings.login_tout_errors_facebook_invalid_token_message(),
-      preferredStyle: .alert
-    )
-    alertController.addAction(
-      UIAlertAction(
-        title: Strings.general_alert_buttons_ok(),
-        style: .cancel,
-        handler: nil
-      )
-    )
-
-    return alertController
-  }
-
-  static func facebookLoginAttemptFail(_ error: NSError) -> UIAlertController {
-    let alertController = UIAlertController(
-      title: error.userInfo[ErrorLocalizedTitleKey] as? String ??
-        Strings.login_tout_errors_facebook_settings_disabled_title(),
-      message: error.userInfo[ErrorLocalizedDescriptionKey] as? String ??
-        Strings.login_tout_errors_facebook_settings_disabled_message(),
-      preferredStyle: .alert
-    )
-    alertController.addAction(
-      UIAlertAction(
-        title: Strings.general_alert_buttons_ok(),
-        style: .cancel,
-        handler: nil
-      )
-    )
-
-    return alertController
-  }
-
-  static func genericFacebookError(_ envelope: ErrorEnvelope) -> UIAlertController {
-    let alertController = UIAlertController(
-      title: Strings.login_tout_errors_facebook_generic_error_title(),
-      message: envelope.errorMessages.first ?? Strings.login_tout_errors_facebook_generic_error_message(),
-      preferredStyle: .alert
-    )
-    alertController.addAction(
-      UIAlertAction(
-        title: Strings.general_alert_buttons_ok(),
-        style: .cancel,
-        handler: nil
-      )
-    )
-
-    return alertController
-  }
-
-  static func facebookConnectAccountTaken(_ envelope: ErrorEnvelope) -> UIAlertController {
-    let alertController = UIAlertController(
-      title: Strings.login_tout_errors_facebook_generic_error_title(),
-      message: envelope.errorMessages.first ??
-        Strings.This_facebook_account_is_already_linked_to_another_Kickstarter_user(),
-      preferredStyle: .alert
-    )
-    alertController.addAction(
-      UIAlertAction(
-        title: Strings.general_alert_buttons_ok(),
-        style: .cancel,
-        handler: nil
-      )
-    )
-
-    return alertController
-  }
-
-  static func facebookConnectEmailTaken(_ envelope: ErrorEnvelope) -> UIAlertController {
-    let alertController = UIAlertController(
-      title: Strings.login_tout_errors_facebook_generic_error_title(),
-      message: envelope.errorMessages.first ??
-        Strings.The_email_associated_with_this_Facebook_account_is_already_registered(),
-      preferredStyle: .alert
-    )
-    alertController.addAction(
-      UIAlertAction(
-        title: Strings.general_alert_buttons_ok(),
         style: .cancel,
         handler: nil
       )
