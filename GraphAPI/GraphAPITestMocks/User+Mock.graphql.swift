@@ -28,7 +28,6 @@ public class User: MockObject {
     @Field<Bool>("isCreator") public var isCreator
     @Field<Bool>("isDeliverable") public var isDeliverable
     @Field<Bool>("isEmailVerified") public var isEmailVerified
-    @Field<Bool>("isFacebookConnected") public var isFacebookConnected
     @Field<Bool>("isFollowing") public var isFollowing
     @Field<Bool>("isKsrAdmin") public var isKsrAdmin
     @Field<Bool>("isSocializing") public var isSocializing
@@ -66,7 +65,6 @@ public extension Mock where O == User {
     isCreator: Bool? = nil,
     isDeliverable: Bool? = nil,
     isEmailVerified: Bool? = nil,
-    isFacebookConnected: Bool? = nil,
     isFollowing: Bool? = nil,
     isKsrAdmin: Bool? = nil,
     isSocializing: Bool? = nil,
@@ -101,7 +99,6 @@ public extension Mock where O == User {
     _setScalar(isCreator, for: \.isCreator)
     _setScalar(isDeliverable, for: \.isDeliverable)
     _setScalar(isEmailVerified, for: \.isEmailVerified)
-    _setScalar(isFacebookConnected, for: \.isFacebookConnected)
     _setScalar(isFollowing, for: \.isFollowing)
     _setScalar(isKsrAdmin, for: \.isKsrAdmin)
     _setScalar(isSocializing, for: \.isSocializing)

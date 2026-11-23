@@ -54,7 +54,6 @@ query FetchMyBackedProjects($first: Int, $after: String) {
         isCreator
         isDeliverable
         isEmailVerified
-        isFacebookConnected
         isKsrAdmin
         isFollowing
         isSocializing
