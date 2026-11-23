@@ -4,7 +4,6 @@ public struct User {
   public var avatar: Avatar
   public var chosenCurrency: String?
   public var erroredBackingsCount: Int?
-  public var facebookConnected: Bool?
   public var id: Int
   public var isAdmin: Bool?
   public var isEmailVerified: Bool?
@@ -117,7 +116,6 @@ extension User: Decodable {
     self.avatar = try values.decode(Avatar.self, forKey: .avatar)
     self.chosenCurrency = try? values.decode(String?.self, forKey: .chosenCurrency)
     self.erroredBackingsCount = try values.decodeIfPresent(Int.self, forKey: .erroredBackingsCount)
-    self.facebookConnected = try values.decodeIfPresent(Bool.self, forKey: .facebookConnected)
     self.id = try values.decode(Int.self, forKey: .id)
     self.isAdmin = try values.decodeIfPresent(Bool.self, forKey: .isAdmin)
     self.isEmailVerified = try values.decodeIfPresent(Bool.self, forKey: .isEmailVerified)
@@ -140,7 +138,6 @@ extension User: Decodable {
     case avatar
     case chosenCurrency = "chosen_currency"
     case erroredBackingsCount = "errored_backings_count"
-    case facebookConnected = "facebook_connected"
     case id
     case isAdmin = "is_admin"
     case isEmailVerified = "is_email_verified"
@@ -162,7 +159,6 @@ extension User: EncodableType {
     var result: [String: Any] = [:]
     result["avatar"] = self.avatar.encode()
     result["chosen_currency"] = self.chosenCurrency
-    result["facebook_connected"] = self.facebookConnected ?? false
     result["id"] = self.id
     result["is_admin"] = self.isAdmin ?? false
     result["is_email_verified"] = self.isEmailVerified ?? false

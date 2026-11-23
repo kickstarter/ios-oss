@@ -653,7 +653,6 @@
         value:
         User.template
           |> \.id .~ 1
-          |> \.facebookConnected .~ true
       )
     }
 

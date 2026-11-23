@@ -17,7 +17,6 @@ extension User {
         small: userFragment.imageUrl
       ),
       erroredBackingsCount: nil,
-      facebookConnected: nil,
       id: id,
       isAdmin: nil,
       isEmailVerified: nil,
@@ -68,7 +67,6 @@ extension User {
         small: userFragment.imageUrl
       ),
       erroredBackingsCount: erroredBackingsCount == 0 ? nil : erroredBackingsCount,
-      facebookConnected: self.isFacebookConnected(userFragment: userFragment),
       id: id,
       isAdmin: self.isAdmin(userFragment: userFragment),
       isEmailVerified: self.isEmailVerified(userFragment: userFragment),
@@ -258,16 +256,6 @@ extension User {
     }
 
     return erroredBackingsCount
-  }
-
-  private static func isFacebookConnected(userFragment: GraphAPI.UserFragment) -> Bool? {
-    var isFacebookConnected: Bool?
-
-    if let facebookConnected = userFragment.isFacebookConnected {
-      isFacebookConnected = facebookConnected
-    }
-
-    return isFacebookConnected
   }
 
   private static func needsPassword(userFragment: GraphAPI.UserFragment) -> Bool {

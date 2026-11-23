@@ -1311,7 +1311,6 @@ final class KSRAnalyticsTests: TestCase {
     let user = User.template
       |> User.lens.stats.backedProjectsCount .~ 5
       |> User.lens.location .~ Location.usa
-      |> User.lens.facebookConnected .~ true
       |> User.lens.stats.starredProjectsCount .~ 2
       |> User.lens.stats.createdProjectsCount .~ 7
       |> User.lens.stats.draftProjectsCount .~ 8

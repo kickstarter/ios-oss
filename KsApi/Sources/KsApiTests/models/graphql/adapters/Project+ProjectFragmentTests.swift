@@ -368,7 +368,6 @@ final class Project_ProjectFragmentTests: XCTestCase {
           "isCreator":true,
           "isDeliverable":null,
           "isEmailVerified":true,
-          "isFacebookConnected":true,
           "isKsrAdmin":false,
           "isFollowing":true,
           "name":"Creator Tiger",

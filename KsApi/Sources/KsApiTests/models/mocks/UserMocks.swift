@@ -11,7 +11,6 @@ extension GraphAPITestMocks.User {
     user.id = "dXNlci0xMjM0NQ=="
     user.name = "The Backer"
     user.imageUrl = "http://ksr.com/an-image.jpg"
-    user.isFacebookConnected = false
     user.isFollowing = false
     user.isBlocked = false
     user.needsFreshFacebookToken = false

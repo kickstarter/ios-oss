@@ -65,7 +65,6 @@ public enum FetchProjectQueryTemplate {
              "isCreator":true,
              "isDeliverable":null,
              "isEmailVerified":true,
-             "isFacebookConnected": false,
              "isFollowing": true,
              "isKsrAdmin": true,
              "name":"A Anchor",
