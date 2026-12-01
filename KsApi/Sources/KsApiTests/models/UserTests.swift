@@ -31,7 +31,6 @@ final class UserTests: XCTestCase {
       "games_newsletter": false,
       "notify_of_comment_replies": false,
       "notify_mobile_of_marketing_update": true,
-      "facebook_connected": false,
       "location": [
         "country": "US",
         "id": 12,
@@ -90,7 +89,6 @@ final class UserTests: XCTestCase {
       "weekly_newsletter": false,
       "notify_of_comment_replies": false,
       "notify_mobile_of_marketing_update": true,
-      "facebook_connected": false,
       "location": [
         "country": "US",
         "id": 12,

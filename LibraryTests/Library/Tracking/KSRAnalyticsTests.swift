@@ -1332,7 +1332,6 @@ final class KSRAnalyticsTests: TestCase {
     XCTAssertEqual(false, segmentClientProps?["user_is_admin"] as? Bool)
     XCTAssertEqual(7, segmentClientProps?["user_launched_projects_count"] as? Int)
     XCTAssertEqual(2, segmentClientProps?["user_watched_projects_count"] as? Int)
-    XCTAssertEqual(true, segmentClientProps?["user_facebook_connected"] as? Bool)
   }
 
   func testTabBarClicked() {
