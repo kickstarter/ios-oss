@@ -22,7 +22,6 @@ final class UserTests: XCTestCase {
         "small": "http://www.kickstarter.com/small.jpg"
       ],
       "chosen_currency": "USD",
-      "needs_password": true,
       "backed_projects_count": 2,
       "draft_projects_count": 4,
       "weekly_newsletter": false,
@@ -80,7 +79,6 @@ final class UserTests: XCTestCase {
         "large": "http://www.kickstarter.com/large.jpg"
       ],
       "chosen_currency": "USD",
-      "needs_password": false,
       "backed_projects_count": 2,
       "games_newsletter": false,
       "happening_newsletter": false,

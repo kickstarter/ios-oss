@@ -18,8 +18,7 @@ internal final class MessageThreadTests: XCTestCase {
             "medium": "img",
             "small": "img"
           ],
-          "chosen_currency": nil,
-          "needs_password": true
+          "chosen_currency": nil
         ],
         "sender": [
           "id": 2,
@@ -28,8 +27,7 @@ internal final class MessageThreadTests: XCTestCase {
             "medium": "img",
             "small": "img"
           ],
-          "chosen_currency": nil,
-          "needs_password": true
+          "chosen_currency": nil
         ]
       ],
       "unread_messages_count": 1,
@@ -40,8 +38,7 @@ internal final class MessageThreadTests: XCTestCase {
           "medium": "img",
           "small": "img"
         ],
-        "chosen_currency": nil,
-        "needs_password": true
+        "chosen_currency": nil
       ],
       "project": [
         "id": 1,
@@ -63,8 +60,7 @@ internal final class MessageThreadTests: XCTestCase {
             "medium": "http://www.kickstarter.com/medium.jpg",
             "small": "http://www.kickstarter.com/small.jpg"
           ],
-          "chosen_currency": nil,
-          "needs_password": true
+          "chosen_currency": nil
         ],
         "photo": [
           "full": "http://www.kickstarter.com/full.jpg",
