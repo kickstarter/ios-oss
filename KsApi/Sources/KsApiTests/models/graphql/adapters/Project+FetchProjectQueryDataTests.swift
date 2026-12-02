@@ -146,7 +146,6 @@ final class Project_FetchProjectQueryDataTests: XCTestCase {
     XCTAssertEqual(project.creator.location?.id, decompose(id: "TG9jYXRpb24tMjQzNjcwNA=="))
     XCTAssertEqual(project.creator.location?.name, "Las Vegas")
     XCTAssertEqual(project.creator.location?.localizedName, "Las Vegas")
-    XCTAssertNil(project.creator.needsFreshFacebookToken)
     XCTAssertNil(project.creator.showPublicProfile)
     XCTAssertNil(project.creator.social)
     XCTAssertEqual(project.creator.stats.createdProjectsCount, 16)

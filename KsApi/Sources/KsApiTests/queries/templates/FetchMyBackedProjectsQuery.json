@@ -70,7 +70,6 @@
               "name": "Portland"
             },
             "name": "L Lion",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": null,
             "notifications": null,
             "optedOutOfRecommendations": null,
@@ -246,7 +245,6 @@
               "name": "Olathe"
             },
             "name": "Info Graphic",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": null,
             "notifications": null,
             "optedOutOfRecommendations": null,
@@ -452,7 +450,6 @@
               "name": "New York"
             },
             "name": "S Spider",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": null,
             "notifications": null,
             "optedOutOfRecommendations": null,

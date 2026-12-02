@@ -11,7 +11,6 @@ public struct User {
   public var isBlocked: Bool
   public var location: Location?
   public var name: String
-  public var needsFreshFacebookToken: Bool?
   public var needsPassword: Bool?
   public var newsletters: NewsletterSubscriptions
   public var notifications: Notifications
@@ -123,7 +122,6 @@ extension User: Decodable {
     self.isBlocked = try values.decodeIfPresent(Bool.self, forKey: .isBlocked) ?? false
     self.location = try? values.decodeIfPresent(Location.self, forKey: .location)
     self.name = try values.decode(String.self, forKey: .name)
-    self.needsFreshFacebookToken = try values.decodeIfPresent(Bool.self, forKey: .needsFreshFacebookToken)
     self.needsPassword = try values.decodeIfPresent(Bool.self, forKey: .needsPassword)
     self.newsletters = try User.NewsletterSubscriptions(from: decoder)
     self.notifications = try User.Notifications(from: decoder)
@@ -145,7 +143,6 @@ extension User: Decodable {
     case isBlocked
     case location
     case name
-    case needsFreshFacebookToken = "needs_fresh_facebook_token"
     case needsPassword = "needs_password"
     case optedOutOfRecommendations = "opted_out_of_recommendations"
     case showPublicProfile = "show_public_profile"

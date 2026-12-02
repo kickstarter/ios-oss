@@ -174,7 +174,6 @@
               "name": "Portland"
             },
             "name": "L Lion",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": {
               "__typename": "NewsletterSubscriptions",
               "artsCultureNewsletter": false,
@@ -436,7 +435,6 @@
               "name": "Kingwood"
             },
             "name": "J Fish",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": {
               "__typename": "NewsletterSubscriptions",
               "artsCultureNewsletter": false,
@@ -854,7 +852,6 @@
               "name": "Chicago"
             },
             "name": "Rye Bread",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": {
               "__typename": "NewsletterSubscriptions",
               "artsCultureNewsletter": false,
@@ -1205,7 +1202,6 @@
               "name": "Fargo"
             },
             "name": "M Moonbeam",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": {
               "__typename": "NewsletterSubscriptions",
               "artsCultureNewsletter": false,
