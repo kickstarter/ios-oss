@@ -24,7 +24,6 @@ extension User {
       isBlocked: userFragment.isBlocked ?? false,
       location: self.location(locationFragment: userFragment.location?.fragments.locationFragment),
       name: userFragment.name,
-      needsPassword: nil,
       newsletters: NewsletterSubscriptions(),
       notifications: Notifications(),
       optedOutOfRecommendations: nil,
@@ -73,7 +72,6 @@ extension User {
       isBlocked: userFragment.isBlocked ?? false,
       location: self.location(locationFragment: userFragment.location?.fragments.locationFragment),
       name: userFragment.name,
-      needsPassword: self.needsPassword(userFragment: userFragment),
       newsletters: self.newsletterSubscriptions(userFragment: userFragment),
       notifications: self.notifications(userFragment: userFragment),
       optedOutOfRecommendations: userFragment.optedOutOfRecommendations,
@@ -254,14 +252,6 @@ extension User {
     }
 
     return erroredBackingsCount
-  }
-
-  private static func needsPassword(userFragment: GraphAPI.UserFragment) -> Bool {
-    guard let userHasPassword = userFragment.hasPassword else {
-      return true
-    }
-
-    return !userHasPassword
   }
 
   private static func isAdmin(userFragment: GraphAPI.UserFragment) -> Bool? {

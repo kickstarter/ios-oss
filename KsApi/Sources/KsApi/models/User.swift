@@ -11,7 +11,6 @@ public struct User {
   public var isBlocked: Bool
   public var location: Location?
   public var name: String
-  public var needsPassword: Bool?
   public var newsletters: NewsletterSubscriptions
   public var notifications: Notifications
   public var optedOutOfRecommendations: Bool?
@@ -122,7 +121,6 @@ extension User: Decodable {
     self.isBlocked = try values.decodeIfPresent(Bool.self, forKey: .isBlocked) ?? false
     self.location = try? values.decodeIfPresent(Location.self, forKey: .location)
     self.name = try values.decode(String.self, forKey: .name)
-    self.needsPassword = try values.decodeIfPresent(Bool.self, forKey: .needsPassword)
     self.newsletters = try User.NewsletterSubscriptions(from: decoder)
     self.notifications = try User.Notifications(from: decoder)
     self.optedOutOfRecommendations = try values.decodeIfPresent(Bool.self, forKey: .optedOutOfRecommendations)
@@ -143,7 +141,6 @@ extension User: Decodable {
     case isBlocked
     case location
     case name
-    case needsPassword = "needs_password"
     case optedOutOfRecommendations = "opted_out_of_recommendations"
     case showPublicProfile = "show_public_profile"
     case social
@@ -163,7 +160,6 @@ extension User: EncodableType {
     result["isBlocked"] = self.isBlocked ?? false
     result["location"] = self.location?.encode()
     result["name"] = self.name
-    result["needs_password"] = self.needsPassword ?? false
     result["opted_out_of_recommendations"] = self.optedOutOfRecommendations ?? false
     result["social"] = self.social ?? false
     result["show_public_profile"] = self.showPublicProfile ?? false

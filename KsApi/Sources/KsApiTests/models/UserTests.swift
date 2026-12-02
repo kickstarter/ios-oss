@@ -65,7 +65,6 @@ final class UserTests: XCTestCase {
     XCTAssertEqual(false, user.notifications.commentReplies)
     XCTAssertEqual(true, user.notifications.mobileMarketingUpdate)
     XCTAssertEqual(false, user.isEmailVerified)
-    XCTAssertTrue(user.needsPassword!)
     XCTAssertEqual(false, user.isFriend)
     XCTAssertNotNil(user.location)
     XCTAssertEqual(json as NSDictionary?, user.encode() as NSDictionary?)
