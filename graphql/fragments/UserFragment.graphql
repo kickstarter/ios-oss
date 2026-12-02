@@ -27,7 +27,6 @@ fragment UserFragment on User {
     ...LocationFragment
   }
   name
-  needsFreshFacebookToken
   newsletterSubscriptions {
     artsCultureNewsletter
     filmNewsletter
