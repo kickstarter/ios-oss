@@ -15,8 +15,7 @@ internal final class MessageTests: XCTestCase {
           "medium": "img",
           "small": "img"
         ],
-        "chosen_currency": nil,
-        "needs_password": true
+        "chosen_currency": nil
       ],
       "sender": [
         "id": 2,
@@ -25,8 +24,7 @@ internal final class MessageTests: XCTestCase {
           "medium": "img",
           "small": "img"
         ],
-        "chosen_currency": nil,
-        "needs_password": true
+        "chosen_currency": nil
       ]
     ])
 

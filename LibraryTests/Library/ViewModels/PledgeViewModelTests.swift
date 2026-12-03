@@ -4445,7 +4445,6 @@ final class PledgeViewModelTests: TestCase {
       |> \.location .~ Location.template
       |> \.stats.backedProjectsCount .~ 50
       |> \.stats.createdProjectsCount .~ 25
-      |> \.facebookConnected .~ true
 
     let segmentClient = MockTrackingClient()
     let ksrAnalytics = KSRAnalytics(

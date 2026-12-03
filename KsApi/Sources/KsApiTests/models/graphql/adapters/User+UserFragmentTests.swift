@@ -17,7 +17,6 @@ final class User_UserFragmentTests: XCTestCase {
     XCTAssertEqual(user?.isCreator, true)
     XCTAssertEqual(user?.name, "Billy Bob")
     XCTAssertEqual(user?.erroredBackingsCount, 1)
-    XCTAssertTrue(user!.facebookConnected!)
     XCTAssertTrue(user!.isFriend!)
     XCTAssertFalse(user!.isAdmin!)
     XCTAssertEqual(user!.location?.country, "US")
@@ -25,7 +24,6 @@ final class User_UserFragmentTests: XCTestCase {
     XCTAssertEqual(user!.location?.name, "Las Vegas")
     XCTAssertEqual(user!.location?.id, decompose(id: "TG9jYXRpb24tMjQzNjcwNA=="))
     XCTAssertEqual(user!.unseenActivityCount, 1)
-    XCTAssertTrue(user!.needsFreshFacebookToken!)
     XCTAssertTrue(user!.showPublicProfile!)
     XCTAssertTrue(user!.optedOutOfRecommendations!)
     XCTAssertEqual(user!.stats.backedProjectsCount!, 1)
@@ -86,7 +84,6 @@ final class User_UserFragmentTests: XCTestCase {
     mock.isBlocked = false
     mock.isEmailVerified = false
     mock.isDeliverable = true
-    mock.isFacebookConnected = true
     mock.isKsrAdmin = false
     mock.isFollowing = true
     mock.hasPassword = false
@@ -180,7 +177,6 @@ final class User_UserFragmentTests: XCTestCase {
       totalCount: 2
     )
     mock.optedOutOfRecommendations = true
-    mock.needsFreshFacebookToken = true
     mock.newsletterSubscriptions = Mock<GraphAPITestMocks.NewsletterSubscriptions>(
       alumniNewsletter: true,
       artsCultureNewsletter: true,

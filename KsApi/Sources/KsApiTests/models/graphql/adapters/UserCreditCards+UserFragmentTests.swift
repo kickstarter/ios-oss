@@ -64,7 +64,6 @@ let validJSONWithStoredCards = """
       "isCreator": true,
       "isDeliverable": true,
       "isEmailVerified": true,
-      "isFacebookConnected": false,
       "isKsrAdmin": true,
       "isFollowing": false,
       "isSocializing": true,
@@ -77,7 +76,6 @@ let validJSONWithStoredCards = """
         "name": "Las Vegas"
       },
       "name": "Some Person",
-      "needsFreshFacebookToken": false,
       "newsletterSubscriptions": {
         "__typename": "NewsletterSubscriptions",
         "artsCultureNewsletter": false,
@@ -223,7 +221,6 @@ let validJSONWithNoStoredCards = """
       "isCreator": true,
       "isDeliverable": true,
       "isEmailVerified": true,
-      "isFacebookConnected": false,
       "isKsrAdmin": true,
       "isFollowing": false,
       "isSocializing": true,
@@ -236,7 +233,6 @@ let validJSONWithNoStoredCards = """
         "name": "Las Vegas"
       },
       "name": "Some Person",
-      "needsFreshFacebookToken": false,
       "newsletterSubscriptions": {
         "__typename": "NewsletterSubscriptions",
         "artsCultureNewsletter": false,

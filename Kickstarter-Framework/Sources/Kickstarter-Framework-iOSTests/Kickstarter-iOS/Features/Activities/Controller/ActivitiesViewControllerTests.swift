@@ -139,7 +139,7 @@ internal final class ActivitiesViewControllerTests: TestCase {
           fetchActivitiesResponse: activities,
           fetchUnansweredSurveyResponsesResponse: [survey]
         ),
-        currentUser: .template |> \.facebookConnected .~ true,
+        currentUser: .template,
         language: language,
         userDefaults: MockKeyValueStore()
       ) {
@@ -178,7 +178,7 @@ internal final class ActivitiesViewControllerTests: TestCase {
           fetchActivitiesResponse: [launch],
           fetchUnansweredSurveyResponsesResponse: [survey, survey2]
         ),
-        currentUser: you |> \.facebookConnected .~ true |> \.needsFreshFacebookToken .~ true,
+        currentUser: you,
         language: language,
         userDefaults: MockKeyValueStore()
       ) {
