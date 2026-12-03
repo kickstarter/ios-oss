@@ -13,9 +13,6 @@ internal enum Route {
   case deleteImage(UpdateDraft.Image, fromDraft: UpdateDraft)
   case discover(DiscoveryParams)
   case exchangeToken(params: OAuthTokenExchangeParams)
-  case facebookConnect(facebookAccessToken: String)
-  case facebookLogin(facebookAccessToken: String, code: String?)
-  case facebookSignup(facebookAccessToken: String, sendNewsletters: Bool)
   case fetchUpdateDraft(forProject: Project)
   case followFriend(userId: Int)
   case incrementVideoCompletion(project: any HasProjectWebURL)
@@ -82,23 +79,6 @@ internal enum Route {
 
       case let .discover(params):
         return (.GET, "/v1/discover", params.queryParams, nil)
-
-      case let .facebookConnect(token):
-        return (.PUT, "v1/facebook/connect", ["access_token": token], nil)
-
-      case let .facebookLogin(facebookAccessToken, code):
-        var params = ["access_token": facebookAccessToken, "intent": "login"]
-        params["code"] = code
-        return (.PUT, "/v1/facebook/access_token", params, nil)
-
-      case let .facebookSignup(facebookAccessToken, sendNewsletters):
-        let params: [String: Any] = [
-          "access_token": facebookAccessToken,
-          "intent": "register",
-          "send_newsletters": sendNewsletters,
-          "newsletter_opt_in": sendNewsletters
-        ]
-        return (.PUT, "/v1/facebook/access_token", params, nil)
 
       case let .fetchUpdateDraft(project):
         return (.GET, "/v1/projects/\(project.id)/updates/draft", [:], nil)

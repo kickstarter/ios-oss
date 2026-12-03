@@ -52,9 +52,6 @@ public protocol ServiceType {
   /// Returns a new service with the oauth token set to `nil`.
   func logout() -> Self
 
-  /// Request to connect user to Facebook with access token.
-  func facebookConnect(facebookAccessToken token: String) -> SignalProducer<User, ErrorEnvelope>
-
   /// Uploads and attaches an image to the draft of a project update.
   func addImage(file fileURL: URL, toDraft draft: UpdateDraft)
     -> SignalProducer<UpdateDraft.Image, ErrorEnvelope>
@@ -346,10 +343,6 @@ public protocol ServiceType {
   func login(email: String, password: String, code: String?) ->
     SignalProducer<AccessTokenEnvelope, ErrorEnvelope>
 
-  /// Attempt a login with Facebook access token and optional code.
-  func login(facebookAccessToken: String, code: String?) ->
-    SignalProducer<AccessTokenEnvelope, ErrorEnvelope>
-
   /// Marks all the messages in a particular thread as read.
   func markAsRead(messageThread: MessageThread) -> SignalProducer<MessageThread, ErrorEnvelope>
 
@@ -384,10 +377,6 @@ public protocol ServiceType {
   /// Signin with Apple
   func signInWithApple(input: SignInWithAppleInput)
     -> SignalProducer<SignInWithAppleEnvelope, ErrorEnvelope>
-
-  /// Signup with Facebook access token and newsletter bool.
-  func signup(facebookAccessToken: String, sendNewsletters: Bool) ->
-    SignalProducer<AccessTokenEnvelope, ErrorEnvelope>
 
   /// Updates a backing
   func updateBacking(input: UpdateBackingInput) -> SignalProducer<UpdateBackingEnvelope, ErrorEnvelope>
