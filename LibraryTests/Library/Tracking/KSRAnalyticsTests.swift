@@ -1311,7 +1311,6 @@ final class KSRAnalyticsTests: TestCase {
     let user = User.template
       |> User.lens.stats.backedProjectsCount .~ 5
       |> User.lens.location .~ Location.usa
-      |> User.lens.facebookConnected .~ true
       |> User.lens.stats.starredProjectsCount .~ 2
       |> User.lens.stats.createdProjectsCount .~ 7
       |> User.lens.stats.draftProjectsCount .~ 8
@@ -1333,7 +1332,6 @@ final class KSRAnalyticsTests: TestCase {
     XCTAssertEqual(false, segmentClientProps?["user_is_admin"] as? Bool)
     XCTAssertEqual(7, segmentClientProps?["user_launched_projects_count"] as? Int)
     XCTAssertEqual(2, segmentClientProps?["user_watched_projects_count"] as? Int)
-    XCTAssertEqual(true, segmentClientProps?["user_facebook_connected"] as? Bool)
   }
 
   func testTabBarClicked() {

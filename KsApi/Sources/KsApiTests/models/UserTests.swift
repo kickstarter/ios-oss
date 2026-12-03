@@ -31,7 +31,6 @@ final class UserTests: XCTestCase {
       "games_newsletter": false,
       "notify_of_comment_replies": false,
       "notify_mobile_of_marketing_update": true,
-      "facebook_connected": false,
       "location": [
         "country": "US",
         "id": 12,
@@ -65,7 +64,6 @@ final class UserTests: XCTestCase {
     XCTAssertEqual(false, user.newsletters.games)
     XCTAssertEqual(false, user.notifications.commentReplies)
     XCTAssertEqual(true, user.notifications.mobileMarketingUpdate)
-    XCTAssertEqual(false, user.facebookConnected)
     XCTAssertEqual(false, user.isEmailVerified)
     XCTAssertTrue(user.needsPassword!)
     XCTAssertEqual(false, user.isFriend)
@@ -91,7 +89,6 @@ final class UserTests: XCTestCase {
       "weekly_newsletter": false,
       "notify_of_comment_replies": false,
       "notify_mobile_of_marketing_update": true,
-      "facebook_connected": false,
       "location": [
         "country": "US",
         "id": 12,

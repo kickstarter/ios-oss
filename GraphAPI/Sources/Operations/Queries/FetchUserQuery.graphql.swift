@@ -88,8 +88,6 @@ public class FetchUserQuery: GraphQLQuery {
       public var isDeliverable: Bool? { __data["isDeliverable"] }
       /// Whether or not the user's email is verified.
       public var isEmailVerified: Bool? { __data["isEmailVerified"] }
-      /// Whether or not the user is connected to Facebook.
-      public var isFacebookConnected: Bool? { __data["isFacebookConnected"] }
       /// Whether or not you are a KSR admin.
       public var isKsrAdmin: Bool? { __data["isKsrAdmin"] }
       /// Whether or not you are following the user.
@@ -142,7 +140,6 @@ public class FetchUserQuery: GraphQLQuery {
         isCreator: Bool? = nil,
         isDeliverable: Bool? = nil,
         isEmailVerified: Bool? = nil,
-        isFacebookConnected: Bool? = nil,
         isKsrAdmin: Bool? = nil,
         isFollowing: Bool,
         isSocializing: Bool? = nil,
@@ -176,7 +173,6 @@ public class FetchUserQuery: GraphQLQuery {
             "isCreator": isCreator,
             "isDeliverable": isDeliverable,
             "isEmailVerified": isEmailVerified,
-            "isFacebookConnected": isFacebookConnected,
             "isKsrAdmin": isKsrAdmin,
             "isFollowing": isFollowing,
             "isSocializing": isSocializing,

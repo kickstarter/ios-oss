@@ -7,7 +7,6 @@ extension User {
       set: { User(
         avatar: $0,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -32,32 +31,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $0,
-        facebookConnected: $1.facebookConnected,
-        id: $1.id,
-        isAdmin: $1.isAdmin,
-        isEmailVerified: $1.isEmailVerified,
-        isFriend: $1.isFriend,
-        isBlocked: $1.isBlocked,
-        location: $1.location,
-        name: $1.name,
-        needsFreshFacebookToken: $1.needsFreshFacebookToken,
-        needsPassword: $1.needsPassword,
-        newsletters: $1.newsletters,
-        notifications: $1.notifications,
-        optedOutOfRecommendations: $1.optedOutOfRecommendations,
-        showPublicProfile: $1.showPublicProfile,
-        social: $1.social,
-        stats: $1.stats,
-        unseenActivityCount: $1.unseenActivityCount
-      ) }
-    )
-
-    public static let facebookConnected = Lens<User, Bool?>(
-      view: { $0.facebookConnected },
-      set: { User(
-        avatar: $1.avatar,
-        erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $0,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -82,7 +55,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $0,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -106,7 +78,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $0,
         isEmailVerified: $1.isEmailVerified,
@@ -130,7 +101,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $0,
@@ -154,7 +124,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -178,7 +147,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -202,7 +170,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -226,7 +193,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -251,7 +217,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -276,7 +241,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -301,7 +265,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -326,7 +289,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -351,7 +313,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -376,7 +337,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -401,7 +361,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,
@@ -425,7 +384,6 @@ extension User {
       set: { User(
         avatar: $1.avatar,
         erroredBackingsCount: $1.erroredBackingsCount,
-        facebookConnected: $1.facebookConnected,
         id: $1.id,
         isAdmin: $1.isAdmin,
         isEmailVerified: $1.isEmailVerified,

@@ -139,7 +139,6 @@ final class Project_FetchProjectQueryDataTests: XCTestCase {
     XCTAssertEqual(project.creator.avatar.small, "image-a")
     XCTAssertEqual(project.creator.id, decompose(id: "VXNlci0xNTMyMzU3OTk3"))
     XCTAssertNil(project.creator.isEmailVerified)
-    XCTAssertNil(project.creator.facebookConnected)
     XCTAssertTrue(project.creator.isFriend!)
     XCTAssertNil(project.creator.isAdmin)
     XCTAssertEqual(project.creator.location?.country, "US")

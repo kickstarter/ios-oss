@@ -65,7 +65,6 @@ public enum CommentFragmentTemplate {
         "isBlocked": false,
         "isEmailVerified": false,
         "isDeliverable": true,
-        "isFacebookConnected": true,
         "isKsrAdmin": false,
         "isFollowing": true,
         "isSocializing": false,

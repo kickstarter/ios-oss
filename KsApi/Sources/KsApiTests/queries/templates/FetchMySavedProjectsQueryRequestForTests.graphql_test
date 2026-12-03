@@ -52,7 +52,6 @@ query FetchMySavedProjects($first: Int = null, $after: String = null, $withStore
         isCreator
         isDeliverable
         isEmailVerified
-        isFacebookConnected
         isKsrAdmin
         isFollowing
         isSocializing

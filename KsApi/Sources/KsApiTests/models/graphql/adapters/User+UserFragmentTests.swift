@@ -17,7 +17,6 @@ final class User_UserFragmentTests: XCTestCase {
     XCTAssertEqual(user?.isCreator, true)
     XCTAssertEqual(user?.name, "Billy Bob")
     XCTAssertEqual(user?.erroredBackingsCount, 1)
-    XCTAssertTrue(user!.facebookConnected!)
     XCTAssertTrue(user!.isFriend!)
     XCTAssertFalse(user!.isAdmin!)
     XCTAssertEqual(user!.location?.country, "US")
@@ -86,7 +85,6 @@ final class User_UserFragmentTests: XCTestCase {
     mock.isBlocked = false
     mock.isEmailVerified = false
     mock.isDeliverable = true
-    mock.isFacebookConnected = true
     mock.isKsrAdmin = false
     mock.isFollowing = true
     mock.hasPassword = false

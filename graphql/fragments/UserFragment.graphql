@@ -20,7 +20,6 @@ fragment UserFragment on User {
   isCreator
   isDeliverable
   isEmailVerified
-  isFacebookConnected
   isKsrAdmin
   isFollowing
   isSocializing
