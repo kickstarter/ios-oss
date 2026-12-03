@@ -5,7 +5,6 @@ public struct ErrorEnvelope {
   public let ksrCode: KsrCode?
   public let httpCode: Int
   public let exception: Exception?
-  public let facebookUser: FacebookUser?
   public let graphError: GraphError?
   private let data: AltErrorMessage?
 
@@ -14,14 +13,12 @@ public struct ErrorEnvelope {
     ksrCode: KsrCode?,
     httpCode: Int,
     exception: Exception?,
-    facebookUser: FacebookUser? = nil,
     graphError: GraphError? = nil
   ) {
     self.errorMessages = errorMessages
     self.ksrCode = ksrCode
     self.httpCode = httpCode
     self.exception = exception
-    self.facebookUser = facebookUser
     self.graphError = graphError
     self.data = nil
   }
@@ -29,12 +26,7 @@ public struct ErrorEnvelope {
   public enum KsrCode: String {
     // Codes defined by the server
     case AccessTokenInvalid = "access_token_invalid"
-    case ConfirmFacebookSignup = "confirm_facebook_signup"
-    case FacebookConnectAccountTaken = "facebook_connect_account_taken"
-    case FacebookConnectEmailTaken = "facebook_connect_email_taken"
-    case FacebookInvalidAccessToken = "facebook_invalid_access_token"
     case InvalidXauthLogin = "invalid_xauth_login"
-    case MissingFacebookEmail = "missing_facebook_email"
     case TfaFailed = "tfa_failed"
     case TfaRequired = "tfa_required"
 
@@ -63,12 +55,6 @@ public struct ErrorEnvelope {
     public let message: String?
   }
 
-  public struct FacebookUser {
-    public let id: String
-    public let name: String
-    public let email: String
-  }
-
   /**
    A general error that JSON could not be parsed.
    */
@@ -77,7 +63,6 @@ public struct ErrorEnvelope {
     ksrCode: .JSONParsingFailed,
     httpCode: 400,
     exception: nil,
-    facebookUser: nil,
     graphError: nil
   )
 
@@ -89,7 +74,6 @@ public struct ErrorEnvelope {
     ksrCode: .ErrorEnvelopeJSONParsingFailed,
     httpCode: 400,
     exception: nil,
-    facebookUser: nil,
     graphError: nil
   )
 
@@ -113,7 +97,6 @@ public struct ErrorEnvelope {
       ksrCode: .DecodingJSONFailed,
       httpCode: 400,
       exception: nil,
-      facebookUser: nil,
       graphError: nil
     )
   }
@@ -130,7 +113,6 @@ public struct ErrorEnvelope {
     ksrCode: .InvalidPaginationUrl,
     httpCode: 400,
     exception: nil,
-    facebookUser: nil,
     graphError: nil
   )
 
@@ -170,7 +152,6 @@ extension ErrorEnvelope: Decodable {
     case status
     case data
     case exception
-    case facebookUser = "facebook_user"
   }
 
   public init(from decoder: Decoder) throws {
@@ -181,7 +162,6 @@ extension ErrorEnvelope: Decodable {
       self.ksrCode = try values.decodeIfPresent(KsrCode.self, forKey: .ksrCode)
       self.httpCode = try values.decode(Int.self, forKey: .httpCode)
       self.exception = try values.decodeIfPresent(Exception.self, forKey: .exception)
-      self.facebookUser = try values.decodeIfPresent(FacebookUser.self, forKey: .facebookUser)
       self.graphError = nil
       self.data = nil
     } else {
@@ -190,7 +170,6 @@ extension ErrorEnvelope: Decodable {
       self.ksrCode = ErrorEnvelope.KsrCode.UnknownCode
       self.httpCode = try values.decode(Int.self, forKey: .status)
       self.exception = nil
-      self.facebookUser = nil
       self.graphError = nil
     }
   }
@@ -220,8 +199,6 @@ extension ErrorEnvelope.KsrCode: Decodable {
       .UnknownCode
   }
 }
-
-extension ErrorEnvelope.FacebookUser: Decodable {}
 
 // MARK: - GraphError
 

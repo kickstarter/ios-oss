@@ -322,7 +322,6 @@ final class SettingsNotificationCellViewModelTests: TestCase {
       ksrCode: nil,
       httpCode: 500,
       exception: nil,
-      facebookUser: nil
     )
     let mockService = MockService(updateUserSelfError: error)
 
