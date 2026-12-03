@@ -58,7 +58,6 @@
             "isCreator": null,
             "isDeliverable": null,
             "isEmailVerified": true,
-            "isFacebookConnected": false,
             "isKsrAdmin": null,
             "isFollowing": false,
             "isSocializing": null,
@@ -71,7 +70,6 @@
               "name": "Portland"
             },
             "name": "L Lion",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": null,
             "notifications": null,
             "optedOutOfRecommendations": null,
@@ -235,7 +233,6 @@
             "isCreator": true,
             "isDeliverable": null,
             "isEmailVerified": true,
-            "isFacebookConnected": false,
             "isKsrAdmin": null,
             "isFollowing": false,
             "isSocializing": null,
@@ -248,7 +245,6 @@
               "name": "Olathe"
             },
             "name": "Info Graphic",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": null,
             "notifications": null,
             "optedOutOfRecommendations": null,
@@ -442,7 +438,6 @@
             "isCreator": null,
             "isDeliverable": null,
             "isEmailVerified": true,
-            "isFacebookConnected": false,
             "isKsrAdmin": null,
             "isFollowing": false,
             "isSocializing": null,
@@ -455,7 +450,6 @@
               "name": "New York"
             },
             "name": "S Spider",
-            "needsFreshFacebookToken": null,
             "newsletterSubscriptions": null,
             "notifications": null,
             "optedOutOfRecommendations": null,

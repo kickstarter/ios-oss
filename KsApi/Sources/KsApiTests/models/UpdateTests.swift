@@ -52,8 +52,7 @@ internal final class UpdateTests: XCTestCase {
           "small": "img.jpg",
           "large": "img.jpg"
         ],
-        "chosen_currency": nil,
-        "needs_password": false
+        "chosen_currency": nil
       ],
       "visible": true,
       "urls": [

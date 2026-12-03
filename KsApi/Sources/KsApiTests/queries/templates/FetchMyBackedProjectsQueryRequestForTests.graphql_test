@@ -54,7 +54,6 @@ query FetchMyBackedProjects($first: Int, $after: String) {
         isCreator
         isDeliverable
         isEmailVerified
-        isFacebookConnected
         isKsrAdmin
         isFollowing
         isSocializing
@@ -67,7 +66,6 @@ query FetchMyBackedProjects($first: Int, $after: String) {
           name
         }
         name
-        needsFreshFacebookToken
         newsletterSubscriptions {
           __typename
           artsCultureNewsletter

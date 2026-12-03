@@ -20,7 +20,6 @@ fragment UserFragment on User {
   isCreator
   isDeliverable
   isEmailVerified
-  isFacebookConnected
   isKsrAdmin
   isFollowing
   isSocializing
@@ -28,7 +27,6 @@ fragment UserFragment on User {
     ...LocationFragment
   }
   name
-  needsFreshFacebookToken
   newsletterSubscriptions {
     artsCultureNewsletter
     filmNewsletter

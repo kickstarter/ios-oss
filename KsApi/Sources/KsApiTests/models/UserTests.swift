@@ -22,7 +22,6 @@ final class UserTests: XCTestCase {
         "small": "http://www.kickstarter.com/small.jpg"
       ],
       "chosen_currency": "USD",
-      "needs_password": true,
       "backed_projects_count": 2,
       "draft_projects_count": 4,
       "weekly_newsletter": false,
@@ -31,7 +30,6 @@ final class UserTests: XCTestCase {
       "games_newsletter": false,
       "notify_of_comment_replies": false,
       "notify_mobile_of_marketing_update": true,
-      "facebook_connected": false,
       "location": [
         "country": "US",
         "id": 12,
@@ -65,9 +63,7 @@ final class UserTests: XCTestCase {
     XCTAssertEqual(false, user.newsletters.games)
     XCTAssertEqual(false, user.notifications.commentReplies)
     XCTAssertEqual(true, user.notifications.mobileMarketingUpdate)
-    XCTAssertEqual(false, user.facebookConnected)
     XCTAssertEqual(false, user.isEmailVerified)
-    XCTAssertTrue(user.needsPassword!)
     XCTAssertEqual(false, user.isFriend)
     XCTAssertNotNil(user.location)
     XCTAssertEqual(json as NSDictionary?, user.encode() as NSDictionary?)
@@ -83,7 +79,6 @@ final class UserTests: XCTestCase {
         "large": "http://www.kickstarter.com/large.jpg"
       ],
       "chosen_currency": "USD",
-      "needs_password": false,
       "backed_projects_count": 2,
       "games_newsletter": false,
       "happening_newsletter": false,
@@ -91,7 +86,6 @@ final class UserTests: XCTestCase {
       "weekly_newsletter": false,
       "notify_of_comment_replies": false,
       "notify_mobile_of_marketing_update": true,
-      "facebook_connected": false,
       "location": [
         "country": "US",
         "id": 12,

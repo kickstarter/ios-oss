@@ -88,8 +88,6 @@ public class FetchUserQuery: GraphQLQuery {
       public var isDeliverable: Bool? { __data["isDeliverable"] }
       /// Whether or not the user's email is verified.
       public var isEmailVerified: Bool? { __data["isEmailVerified"] }
-      /// Whether or not the user is connected to Facebook.
-      public var isFacebookConnected: Bool? { __data["isFacebookConnected"] }
       /// Whether or not you are a KSR admin.
       public var isKsrAdmin: Bool? { __data["isKsrAdmin"] }
       /// Whether or not you are following the user.
@@ -100,8 +98,6 @@ public class FetchUserQuery: GraphQLQuery {
       public var location: Location? { __data["location"] }
       /// The user's provided name.
       public var name: String { __data["name"] }
-      /// Does the user to refresh their facebook token?
-      public var needsFreshFacebookToken: Bool? { __data["needsFreshFacebookToken"] }
       /// Which newsleters are the users subscribed to
       public var newsletterSubscriptions: NewsletterSubscriptions? { __data["newsletterSubscriptions"] }
       /// All of a user's notifications
@@ -142,13 +138,11 @@ public class FetchUserQuery: GraphQLQuery {
         isCreator: Bool? = nil,
         isDeliverable: Bool? = nil,
         isEmailVerified: Bool? = nil,
-        isFacebookConnected: Bool? = nil,
         isKsrAdmin: Bool? = nil,
         isFollowing: Bool,
         isSocializing: Bool? = nil,
         location: Location? = nil,
         name: String,
-        needsFreshFacebookToken: Bool? = nil,
         newsletterSubscriptions: NewsletterSubscriptions? = nil,
         notifications: [Notification]? = nil,
         optedOutOfRecommendations: Bool? = nil,
@@ -176,13 +170,11 @@ public class FetchUserQuery: GraphQLQuery {
             "isCreator": isCreator,
             "isDeliverable": isDeliverable,
             "isEmailVerified": isEmailVerified,
-            "isFacebookConnected": isFacebookConnected,
             "isKsrAdmin": isKsrAdmin,
             "isFollowing": isFollowing,
             "isSocializing": isSocializing,
             "location": location._fieldData,
             "name": name,
-            "needsFreshFacebookToken": needsFreshFacebookToken,
             "newsletterSubscriptions": newsletterSubscriptions._fieldData,
             "notifications": notifications._fieldData,
             "optedOutOfRecommendations": optedOutOfRecommendations,

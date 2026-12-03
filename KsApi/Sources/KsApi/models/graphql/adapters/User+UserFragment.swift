@@ -17,7 +17,6 @@ extension User {
         small: userFragment.imageUrl
       ),
       erroredBackingsCount: nil,
-      facebookConnected: nil,
       id: id,
       isAdmin: nil,
       isEmailVerified: nil,
@@ -25,8 +24,6 @@ extension User {
       isBlocked: userFragment.isBlocked ?? false,
       location: self.location(locationFragment: userFragment.location?.fragments.locationFragment),
       name: userFragment.name,
-      needsFreshFacebookToken: nil,
-      needsPassword: nil,
       newsletters: NewsletterSubscriptions(),
       notifications: Notifications(),
       optedOutOfRecommendations: nil,
@@ -68,7 +65,6 @@ extension User {
         small: userFragment.imageUrl
       ),
       erroredBackingsCount: erroredBackingsCount == 0 ? nil : erroredBackingsCount,
-      facebookConnected: self.isFacebookConnected(userFragment: userFragment),
       id: id,
       isAdmin: self.isAdmin(userFragment: userFragment),
       isEmailVerified: self.isEmailVerified(userFragment: userFragment),
@@ -76,8 +72,6 @@ extension User {
       isBlocked: userFragment.isBlocked ?? false,
       location: self.location(locationFragment: userFragment.location?.fragments.locationFragment),
       name: userFragment.name,
-      needsFreshFacebookToken: userFragment.needsFreshFacebookToken,
-      needsPassword: self.needsPassword(userFragment: userFragment),
       newsletters: self.newsletterSubscriptions(userFragment: userFragment),
       notifications: self.notifications(userFragment: userFragment),
       optedOutOfRecommendations: userFragment.optedOutOfRecommendations,
@@ -258,24 +252,6 @@ extension User {
     }
 
     return erroredBackingsCount
-  }
-
-  private static func isFacebookConnected(userFragment: GraphAPI.UserFragment) -> Bool? {
-    var isFacebookConnected: Bool?
-
-    if let facebookConnected = userFragment.isFacebookConnected {
-      isFacebookConnected = facebookConnected
-    }
-
-    return isFacebookConnected
-  }
-
-  private static func needsPassword(userFragment: GraphAPI.UserFragment) -> Bool {
-    guard let userHasPassword = userFragment.hasPassword else {
-      return true
-    }
-
-    return !userHasPassword
   }
 
   private static func isAdmin(userFragment: GraphAPI.UserFragment) -> Bool? {

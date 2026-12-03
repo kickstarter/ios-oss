@@ -4,7 +4,6 @@ public struct User {
   public var avatar: Avatar
   public var chosenCurrency: String?
   public var erroredBackingsCount: Int?
-  public var facebookConnected: Bool?
   public var id: Int
   public var isAdmin: Bool?
   public var isEmailVerified: Bool?
@@ -12,8 +11,6 @@ public struct User {
   public var isBlocked: Bool
   public var location: Location?
   public var name: String
-  public var needsFreshFacebookToken: Bool?
-  public var needsPassword: Bool?
   public var newsletters: NewsletterSubscriptions
   public var notifications: Notifications
   public var optedOutOfRecommendations: Bool?
@@ -117,7 +114,6 @@ extension User: Decodable {
     self.avatar = try values.decode(Avatar.self, forKey: .avatar)
     self.chosenCurrency = try? values.decode(String?.self, forKey: .chosenCurrency)
     self.erroredBackingsCount = try values.decodeIfPresent(Int.self, forKey: .erroredBackingsCount)
-    self.facebookConnected = try values.decodeIfPresent(Bool.self, forKey: .facebookConnected)
     self.id = try values.decode(Int.self, forKey: .id)
     self.isAdmin = try values.decodeIfPresent(Bool.self, forKey: .isAdmin)
     self.isEmailVerified = try values.decodeIfPresent(Bool.self, forKey: .isEmailVerified)
@@ -125,8 +121,6 @@ extension User: Decodable {
     self.isBlocked = try values.decodeIfPresent(Bool.self, forKey: .isBlocked) ?? false
     self.location = try? values.decodeIfPresent(Location.self, forKey: .location)
     self.name = try values.decode(String.self, forKey: .name)
-    self.needsFreshFacebookToken = try values.decodeIfPresent(Bool.self, forKey: .needsFreshFacebookToken)
-    self.needsPassword = try values.decodeIfPresent(Bool.self, forKey: .needsPassword)
     self.newsletters = try User.NewsletterSubscriptions(from: decoder)
     self.notifications = try User.Notifications(from: decoder)
     self.optedOutOfRecommendations = try values.decodeIfPresent(Bool.self, forKey: .optedOutOfRecommendations)
@@ -140,7 +134,6 @@ extension User: Decodable {
     case avatar
     case chosenCurrency = "chosen_currency"
     case erroredBackingsCount = "errored_backings_count"
-    case facebookConnected = "facebook_connected"
     case id
     case isAdmin = "is_admin"
     case isEmailVerified = "is_email_verified"
@@ -148,8 +141,6 @@ extension User: Decodable {
     case isBlocked
     case location
     case name
-    case needsFreshFacebookToken = "needs_fresh_facebook_token"
-    case needsPassword = "needs_password"
     case optedOutOfRecommendations = "opted_out_of_recommendations"
     case showPublicProfile = "show_public_profile"
     case social
@@ -162,7 +153,6 @@ extension User: EncodableType {
     var result: [String: Any] = [:]
     result["avatar"] = self.avatar.encode()
     result["chosen_currency"] = self.chosenCurrency
-    result["facebook_connected"] = self.facebookConnected ?? false
     result["id"] = self.id
     result["is_admin"] = self.isAdmin ?? false
     result["is_email_verified"] = self.isEmailVerified ?? false
@@ -170,7 +160,6 @@ extension User: EncodableType {
     result["isBlocked"] = self.isBlocked ?? false
     result["location"] = self.location?.encode()
     result["name"] = self.name
-    result["needs_password"] = self.needsPassword ?? false
     result["opted_out_of_recommendations"] = self.optedOutOfRecommendations ?? false
     result["social"] = self.social ?? false
     result["show_public_profile"] = self.showPublicProfile ?? false

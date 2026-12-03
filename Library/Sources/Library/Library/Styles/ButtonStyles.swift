@@ -20,28 +20,6 @@ public let applePayButtonStyle: ButtonStyle = { button in
   return button
 }
 
-// MARK: - Facebook
-
-@available(
-  *,
-  deprecated,
-  message: "This is a button style from our legacy design system. Instead, use KSRButtonStyle."
-)
-/// Applies the new `KSRButtonStyle.facebook` style.
-public let facebookButtonStyle: ButtonStyle = { button in
-  button.applyStyleConfiguration(KSRButtonStyle.facebook)
-
-  button.configuration?.imagePadding = 9.0
-
-  button.configuration?.contentInsets = button.traitCollection.verticalSizeClass == .compact ?
-    NSDirectionalEdgeInsets(top: 10.0, leading: 12.0, bottom: 10.0, trailing: 12.0) :
-    NSDirectionalEdgeInsets(top: 12.0, leading: 16.0, bottom: 12.0, trailing: 16.0)
-
-  button.configuration?.image = image(named: "fb-logo-white")?.withRenderingMode(.alwaysTemplate)
-
-  return button
-}
-
 // MARK: - Save
 
 @available(
