@@ -4,9 +4,6 @@ import Prelude
 import Prelude_UIKit
 import UIKit
 
-public let settingsSectionButtonStyle =
-  UIButton.lens.title(for: .normal) .~ nil
-
 public let settingsArrowViewStyle = UIImageView.lens.tintColor .~ LegacyColors.ksr_support_400.uiColor()
 
 public let settingsSectionLabelStyle: LabelStyle = { (label: UILabel) in
@@ -20,14 +17,6 @@ public let settingsTitleLabelStyle: LabelStyle = { (label: UILabel) in
   label
     |> \.textColor .~ LegacyColors.ksr_support_700.uiColor()
     |> \.font .~ .ksr_body()
-}
-
-public let settingsDetailLabelStyle: LabelStyle = { (label: UILabel) in
-  label
-    |> \.font .~ .ksr_body()
-    |> \.numberOfLines .~ 1
-    |> \.textColor .~ LegacyColors.ksr_support_400.uiColor()
-    |> \.lineBreakMode .~ .byTruncatingTail
 }
 
 public let settingsDescriptionLabelStyle: LabelStyle = { (label: UILabel) in
@@ -50,29 +39,8 @@ public let settingsHeaderFooterLabelStyle: LabelStyle = { (label: UILabel) in
     |> \.textColor .~ LegacyColors.ksr_support_400.uiColor()
 }
 
-public let settingsFormFieldStyle =
-  UITextField.lens.textColor .~ LegacyColors.ksr_support_400.uiColor()
-
-public let settingsEmailFieldAutoFillStyle = emailFieldAutoFillStyle
-  <> settingsFormFieldStyle
-  <> UITextField.lens.textAlignment .~ .right
-
-public let settingsPasswordFormFieldStyle = passwordFieldStyle
-  <> settingsFormFieldStyle
-  <> UITextField.lens.textAlignment .~ .right
-
-public let settingsPasswordFormFieldAutoFillStyle = passwordFieldAutoFillStyle
-  <> settingsPasswordFormFieldStyle
-
-public let settingsNewPasswordFormFieldAutoFillStyle = newPasswordFieldAutoFillStyle
-  <> settingsPasswordFormFieldStyle
-
 public let settingsSeparatorStyle = UIView.lens.backgroundColor .~ LegacyColors.ksr_support_300.uiColor()
   <> UIView.lens.accessibilityElementsHidden .~ true
-
-public let settingsNotificationIconButtonStyle =
-  UIButton.lens.title(for: .normal) .~ nil
-    <> UIButton.lens.tintColor .~ LegacyColors.ksr_support_400.uiColor()
 
 public let settingsSwitchStyle = UISwitch.lens.onTintColor .~ LegacyColors.ksr_create_700.uiColor()
   <> UISwitch.lens.tintColor .~ LegacyColors.ksr_support_100.uiColor()
@@ -101,13 +69,6 @@ public let settingsTableViewSeparatorStyle = UITableView.lens.separatorStyle .~ 
   <> \.separatorColor .~ LegacyColors.ksr_support_300.uiColor()
   <> \.separatorInset .~ .zero
 
-public func settingsAttributedPlaceholder(_ string: String) -> NSAttributedString {
-  return NSAttributedString(
-    string: string,
-    attributes: [NSAttributedString.Key.foregroundColor: LegacyColors.ksr_support_400.uiColor()]
-  )
-}
-
 public func settingsContentViewStyle(_ view: UIView) -> UIView {
   return view
     |> \.layoutMargins .~ .init(all: Styles.grid(2))
@@ -134,38 +95,4 @@ public func settingsHeaderContentViewStyle(_ view: UIView) -> UIView {
       bottom: Styles.grid(2),
       right: Styles.grid(2)
     )
-}
-
-public func settingsLabelStyle(_ label: UILabel) -> UILabel {
-  return label
-    |> \.backgroundColor .~ LegacyColors.ksr_white.uiColor()
-    |> \.font %~ { _ in .ksr_body() }
-}
-
-public func settingsStackViewStyle(_ stackView: UIStackView) -> UIStackView {
-  return stackView
-    |> \.axis %~~ { _, stackView in
-      stackView.traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? .vertical : .horizontal
-    }
-    |> \.alignment %~~ { _, stackView in
-      stackView.traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? .leading : .fill
-    }
-    |> \.isLayoutMarginsRelativeArrangement .~ true
-    |> \.spacing .~ 8
-}
-
-public func settingsGroupedTableViewStyle(_ tableView: UITableView) -> UITableView {
-  return tableView
-    |> \.allowsSelection .~ false
-    |> \.backgroundColor .~ LegacyColors.ksr_support_100.uiColor()
-    |> \.separatorInset .~ .zero
-}
-
-public func settingsTextFieldStyle(_ textField: UITextField) -> UITextField {
-  return textField
-    |> \.backgroundColor .~ LegacyColors.ksr_white.uiColor()
-    |> \.font %~ { _ in .ksr_body() }
-    |> \.textAlignment %~~ { _, stackView in
-      stackView.traitCollection.preferredContentSizeCategory.isAccessibilityCategory ? .left : .right
-    }
 }
