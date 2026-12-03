@@ -429,7 +429,6 @@ private func backingDictionary() -> [String: Any] {
       "isSocializing": true,
       "newsletterSubscriptions": null,
       "notifications": null,
-      "needsFreshFacebookToken": true,
       "showPublicProfile": true,
       "location": {
         "__typename": "Location",
@@ -599,7 +598,6 @@ private func backingDictionary() -> [String: Any] {
         "newsletterSubscriptions": null,
         "notifications": null,
         "isSocializing": true,
-        "needsFreshFacebookToken": true,
         "showPublicProfile": true,
         "location": {
           "__typename": "Location",

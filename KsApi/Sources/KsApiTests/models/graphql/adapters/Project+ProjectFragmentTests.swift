@@ -371,7 +371,6 @@ final class Project_ProjectFragmentTests: XCTestCase {
           "isKsrAdmin":false,
           "isFollowing":true,
           "name":"Creator Tiger",
-          "needsFreshFacebookToken":false,
           "showPublicProfile":true,
           "uid":"11",
           "location":{

@@ -33,7 +33,6 @@ public class User: MockObject {
     @Field<Bool>("isSocializing") public var isSocializing
     @Field<Location>("location") public var location
     @Field<String>("name") public var name
-    @Field<Bool>("needsFreshFacebookToken") public var needsFreshFacebookToken
     @Field<NewsletterSubscriptions>("newsletterSubscriptions") public var newsletterSubscriptions
     @Field<[Notification]>("notifications") public var notifications
     @Field<Bool>("optedOutOfRecommendations") public var optedOutOfRecommendations
@@ -70,7 +69,6 @@ public extension Mock where O == User {
     isSocializing: Bool? = nil,
     location: Mock<Location>? = nil,
     name: String? = nil,
-    needsFreshFacebookToken: Bool? = nil,
     newsletterSubscriptions: Mock<NewsletterSubscriptions>? = nil,
     notifications: [Mock<Notification>]? = nil,
     optedOutOfRecommendations: Bool? = nil,
@@ -104,7 +102,6 @@ public extension Mock where O == User {
     _setScalar(isSocializing, for: \.isSocializing)
     _setEntity(location, for: \.location)
     _setScalar(name, for: \.name)
-    _setScalar(needsFreshFacebookToken, for: \.needsFreshFacebookToken)
     _setEntity(newsletterSubscriptions, for: \.newsletterSubscriptions)
     _setList(notifications, for: \.notifications)
     _setScalar(optedOutOfRecommendations, for: \.optedOutOfRecommendations)

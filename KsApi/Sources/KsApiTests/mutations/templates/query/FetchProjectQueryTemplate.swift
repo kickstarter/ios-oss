@@ -68,7 +68,6 @@ public enum FetchProjectQueryTemplate {
              "isFollowing": true,
              "isKsrAdmin": true,
              "name":"A Anchor",
-             "needsFreshFacebookToken": true,
              "showPublicProfile": true,
              "uid":"101",
              "location": {

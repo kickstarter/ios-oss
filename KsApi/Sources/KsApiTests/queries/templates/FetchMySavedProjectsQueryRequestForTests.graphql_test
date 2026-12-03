@@ -64,7 +64,6 @@ query FetchMySavedProjects($first: Int = null, $after: String = null, $withStore
           name
         }
         name
-        needsFreshFacebookToken
         newsletterSubscriptions {
           __typename
           artsCultureNewsletter

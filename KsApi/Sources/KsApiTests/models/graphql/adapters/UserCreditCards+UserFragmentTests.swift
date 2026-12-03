@@ -76,7 +76,6 @@ let validJSONWithStoredCards = """
         "name": "Las Vegas"
       },
       "name": "Some Person",
-      "needsFreshFacebookToken": false,
       "newsletterSubscriptions": {
         "__typename": "NewsletterSubscriptions",
         "artsCultureNewsletter": false,
@@ -234,7 +233,6 @@ let validJSONWithNoStoredCards = """
         "name": "Las Vegas"
       },
       "name": "Some Person",
-      "needsFreshFacebookToken": false,
       "newsletterSubscriptions": {
         "__typename": "NewsletterSubscriptions",
         "artsCultureNewsletter": false,

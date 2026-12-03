@@ -98,8 +98,6 @@ public class FetchUserQuery: GraphQLQuery {
       public var location: Location? { __data["location"] }
       /// The user's provided name.
       public var name: String { __data["name"] }
-      /// Does the user to refresh their facebook token?
-      public var needsFreshFacebookToken: Bool? { __data["needsFreshFacebookToken"] }
       /// Which newsleters are the users subscribed to
       public var newsletterSubscriptions: NewsletterSubscriptions? { __data["newsletterSubscriptions"] }
       /// All of a user's notifications
@@ -145,7 +143,6 @@ public class FetchUserQuery: GraphQLQuery {
         isSocializing: Bool? = nil,
         location: Location? = nil,
         name: String,
-        needsFreshFacebookToken: Bool? = nil,
         newsletterSubscriptions: NewsletterSubscriptions? = nil,
         notifications: [Notification]? = nil,
         optedOutOfRecommendations: Bool? = nil,
@@ -178,7 +175,6 @@ public class FetchUserQuery: GraphQLQuery {
             "isSocializing": isSocializing,
             "location": location._fieldData,
             "name": name,
-            "needsFreshFacebookToken": needsFreshFacebookToken,
             "newsletterSubscriptions": newsletterSubscriptions._fieldData,
             "notifications": notifications._fieldData,
             "optedOutOfRecommendations": optedOutOfRecommendations,

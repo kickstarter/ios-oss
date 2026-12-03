@@ -69,7 +69,6 @@ public enum CommentFragmentTemplate {
         "isFollowing": true,
         "isSocializing": false,
         "hasPassword": false,
-        "needsFreshFacebookToken": true,
         "newsletterSubscriptions": null,
         "notifications": null,
         "hasUnreadMessages": true,

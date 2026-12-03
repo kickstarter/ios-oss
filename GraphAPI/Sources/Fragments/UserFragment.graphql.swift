@@ -5,7 +5,7 @@
 
 public struct UserFragment: GraphAPI.SelectionSet, Fragment {
   public static var fragmentDefinition: StaticString {
-    #"fragment UserFragment on User { __typename backings { __typename nodes { __typename errorReason } } backingsCount chosenCurrency createdProjects { __typename totalCount } email hasPassword hasUnreadMessages hasUnseenActivity id imageUrl: imageUrl(blur: false, width: 1024) isAppleConnected isBlocked isCreator isDeliverable isEmailVerified isKsrAdmin isFollowing isSocializing location { __typename ...LocationFragment } name needsFreshFacebookToken newsletterSubscriptions { __typename artsCultureNewsletter filmNewsletter musicNewsletter inventNewsletter gamesNewsletter publishingNewsletter promoNewsletter weeklyNewsletter happeningNewsletter alumniNewsletter } notifications { __typename email mobile topic } optedOutOfRecommendations showPublicProfile savedProjects { __typename totalCount } storedCards @include(if: $withStoredCards) { __typename ...UserStoredCardsFragment } surveyResponses(answered: false) { __typename totalCount } uid }"#
+    #"fragment UserFragment on User { __typename backings { __typename nodes { __typename errorReason } } backingsCount chosenCurrency createdProjects { __typename totalCount } email hasPassword hasUnreadMessages hasUnseenActivity id imageUrl: imageUrl(blur: false, width: 1024) isAppleConnected isBlocked isCreator isDeliverable isEmailVerified isKsrAdmin isFollowing isSocializing location { __typename ...LocationFragment } name newsletterSubscriptions { __typename artsCultureNewsletter filmNewsletter musicNewsletter inventNewsletter gamesNewsletter publishingNewsletter promoNewsletter weeklyNewsletter happeningNewsletter alumniNewsletter } notifications { __typename email mobile topic } optedOutOfRecommendations showPublicProfile savedProjects { __typename totalCount } storedCards @include(if: $withStoredCards) { __typename ...UserStoredCardsFragment } surveyResponses(answered: false) { __typename totalCount } uid }"#
   }
 
   public let __data: DataDict
@@ -37,7 +37,6 @@ public struct UserFragment: GraphAPI.SelectionSet, Fragment {
     .field("isSocializing", Bool?.self),
     .field("location", Location?.self),
     .field("name", String.self),
-    .field("needsFreshFacebookToken", Bool?.self),
     .field("newsletterSubscriptions", NewsletterSubscriptions?.self),
     .field("notifications", [Notification]?.self),
     .field("optedOutOfRecommendations", Bool?.self),
@@ -88,8 +87,6 @@ public struct UserFragment: GraphAPI.SelectionSet, Fragment {
   public var location: Location? { __data["location"] }
   /// The user's provided name.
   public var name: String { __data["name"] }
-  /// Does the user to refresh their facebook token?
-  public var needsFreshFacebookToken: Bool? { __data["needsFreshFacebookToken"] }
   /// Which newsleters are the users subscribed to
   public var newsletterSubscriptions: NewsletterSubscriptions? { __data["newsletterSubscriptions"] }
   /// All of a user's notifications
@@ -128,7 +125,6 @@ public struct UserFragment: GraphAPI.SelectionSet, Fragment {
     isSocializing: Bool? = nil,
     location: Location? = nil,
     name: String,
-    needsFreshFacebookToken: Bool? = nil,
     newsletterSubscriptions: NewsletterSubscriptions? = nil,
     notifications: [Notification]? = nil,
     optedOutOfRecommendations: Bool? = nil,
@@ -161,7 +157,6 @@ public struct UserFragment: GraphAPI.SelectionSet, Fragment {
         "isSocializing": isSocializing,
         "location": location._fieldData,
         "name": name,
-        "needsFreshFacebookToken": needsFreshFacebookToken,
         "newsletterSubscriptions": newsletterSubscriptions._fieldData,
         "notifications": notifications._fieldData,
         "optedOutOfRecommendations": optedOutOfRecommendations,
