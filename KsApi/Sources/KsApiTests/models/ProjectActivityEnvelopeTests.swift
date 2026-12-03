@@ -32,7 +32,6 @@ final class ProjectActivityEnvelopeTests: XCTestCase {
               "small": "https://i.kickstarter.com/assets/008/236/721/d406e60ddcc2d3bd3ed541bb915ef53e_original.jpeg?anim=false&fit=crop&height=80&origin=ugc&q=92&width=80&sig=htkJkInk%2B45yNoSnoGYzply6Vh2Y3IduXN13PYzNbEI%3D",
               "medium": "https://i.kickstarter.com/assets/008/236/721/d406e60ddcc2d3bd3ed541bb915ef53e_original.jpeg?anim=false&fit=crop&height=160&origin=ugc&q=92&width=160&sig=Yr9MKUdGLc8SCGrFBVvoz7t1hjOF2ZW0BCa5EQoj910%3D"
             ],
-            "needs_password": true,
             "urls": [
               "web": [
                 "user": "https://www.kickstarter.com/profile/katiem"
