@@ -106,10 +106,10 @@ class TestCase: XCTestCase {
     // NOTE: Keep this check in sync with the device specified in `.circleci/config.yml` and `Makefile`.
     guard
       deviceName?.localizedStandardContains("iPad mini (A17 Pro)") == true,
-      iOSVersion == "18.6"
+      iOSVersion == "27.2"
     else {
       fatalError(
-        "Please only test and record screenshots on an iPad mini (A17 Pro) simulator running iOS 18.6"
+        "Please only test and record screenshots on an iPad mini (A17 Pro) simulator running iOS 27.2"
       )
     }
   }
