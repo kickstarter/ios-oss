@@ -28,8 +28,6 @@ final class ThanksViewModelTests: TestCase {
   private let postContextualNotification = TestObserver<(), Never>()
   private let postUserUpdatedNotification = TestObserver<Notification.Name, Never>()
   private let updateUserInEnvironment = TestObserver<User, Never>()
-  private let facebookButtonIsHidden = TestObserver<Bool, Never>()
-  private let twitterButtonIsHidden = TestObserver<Bool, Never>()
 
   override func setUp() {
     super.setUp()
