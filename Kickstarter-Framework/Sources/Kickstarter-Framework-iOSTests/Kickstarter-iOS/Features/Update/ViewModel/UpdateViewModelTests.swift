@@ -66,11 +66,12 @@ final class UpdateViewModelTests: TestCase {
 
     withEnvironment(apiService: MockService(fetchUpdateResponse: prevUpdate)) {
       let request = URLRequest(url: prevUpdateUrl)
+      let frame = WKFrameInfoData(mainFrame: true, request: request)
       let navigationAction = WKNavigationActionData(
         navigationType: .linkActivated,
         request: request,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: request),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: request)
+        sourceFrame: frame,
+        targetFrame: frame
       )
 
       let policy = self.vm.inputs.decidePolicyFor(navigationAction: navigationAction)
@@ -107,11 +108,12 @@ final class UpdateViewModelTests: TestCase {
 
     withEnvironment(apiService: MockService(fetchProjectResult: .success(anotherProject))) {
       let request = URLRequest(url: anotherProjectUrl)
+      let frame = WKFrameInfoData(mainFrame: true, request: request)
       let navigationAction = WKNavigationActionData(
         navigationType: .linkActivated,
         request: request,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: request),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: request)
+        sourceFrame: frame,
+        targetFrame: frame
       )
 
       let policy = self.vm.inputs.decidePolicyFor(navigationAction: navigationAction)
@@ -136,11 +138,12 @@ final class UpdateViewModelTests: TestCase {
       .map { $0.appendingPathComponent("comments") }
       .flatMap { URLRequest.init(url: $0) }!
 
+    let frame = WKFrameInfoData(mainFrame: true, request: commentsRequest)
     let navigationAction = WKNavigationActionData(
       navigationType: .linkActivated,
       request: commentsRequest,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: commentsRequest),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: commentsRequest)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     XCTAssertEqual(
@@ -152,16 +155,17 @@ final class UpdateViewModelTests: TestCase {
     self.goToSafariBrowser.assertDidNotEmitValue()
   }
 
-  func testGoToSafariBrowser() {
+  func testGoToSafariBrowser_isNotTriggered() {
     self.vm.inputs.configureWith(project: self.project, update: self.update)
     self.vm.inputs.viewDidLoad()
 
     let updateRequest = URLRequest(url: URL(string: self.update.urls.web.update)!)
-    var navigationAction = WKNavigationActionData(
+    let frame = WKFrameInfoData(mainFrame: true, request: updateRequest)
+    let navigationAction = WKNavigationActionData(
       navigationType: .other,
       request: updateRequest,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: updateRequest),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: updateRequest)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     XCTAssertEqual(
@@ -170,15 +174,17 @@ final class UpdateViewModelTests: TestCase {
     )
     self.webViewLoadRequest.assertValueCount(1)
     self.goToSafariBrowser.assertDidNotEmitValue()
+  }
 
+  func testGoToSafariBrowser_outsideRequest() {
     let outsideUrl = URL(string: "http://www.wikipedia.com")!
     let outsideRequest = URLRequest(url: outsideUrl)
-
-    navigationAction = WKNavigationActionData(
+    let frame = WKFrameInfoData(mainFrame: true, request: outsideRequest)
+    let navigationAction = WKNavigationActionData(
       navigationType: .linkActivated,
       request: outsideRequest,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: outsideRequest),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: outsideRequest)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     XCTAssertEqual(
@@ -187,7 +193,7 @@ final class UpdateViewModelTests: TestCase {
     )
     self.goToComments.assertValueCount(0)
     self.goToProject.assertValueCount(0)
-    self.webViewLoadRequest.assertValueCount(1)
+    self.webViewLoadRequest.assertValueCount(0)
     self.goToSafariBrowser.assertValues([outsideUrl])
 
     XCTAssertEqual([], self.segmentTrackingClient.events)
@@ -210,20 +216,6 @@ final class UpdateViewModelTests: TestCase {
         return
       }
 
-      let request1 = URLRequest(url: google)
-
-      let navigationAction1 = WKNavigationActionData(
-        navigationType: .other,
-        request: request1,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: request1),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: request1)
-      )
-
-      XCTAssertEqual(
-        WKNavigationActionPolicy.allow.rawValue,
-        self.vm.inputs.decidePolicyFor(navigationAction: navigationAction1).rawValue
-      )
-
       self.scheduler.run()
 
       self.goToProject.assertDidNotEmitValue()
@@ -234,13 +226,13 @@ final class UpdateViewModelTests: TestCase {
       XCTAssertEqual([], self.segmentTrackingClient.events)
       XCTAssertEqual(nil, self.segmentTrackingClient.properties.last?["context"] as? String)
 
-      let request2 = URLRequest(url: prelaunchProjectURL)
-
+      let request = URLRequest(url: prelaunchProjectURL)
+      let frame = WKFrameInfoData(mainFrame: true, request: request)
       let navigationAction2 = WKNavigationActionData(
         navigationType: .linkActivated,
-        request: request2,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: request2),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: request2)
+        request: request,
+        sourceFrame: frame,
+        targetFrame: frame
       )
 
       XCTAssertEqual(

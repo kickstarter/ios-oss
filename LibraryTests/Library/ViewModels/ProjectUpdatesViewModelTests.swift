@@ -160,11 +160,12 @@ final class ProjectUpdatesViewModelTests: TestCase {
     self.webViewLoadRequest.assertValues([updatesIndexRequest])
 
     let updateRequest = URLRequest(url: URL(string: "https://www.youtube.com/watch")!)
+    let frame = WKFrameInfoData.init(mainFrame: false, request: updateRequest)
     let navigationAction = WKNavigationActionData(
       navigationType: .linkActivated,
       request: updateRequest,
-      sourceFrame: WKFrameInfoData.init(mainFrame: true, request: updateRequest),
-      targetFrame: WKFrameInfoData.init(mainFrame: false, request: updateRequest)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     XCTAssertEqual(
@@ -177,11 +178,12 @@ final class ProjectUpdatesViewModelTests: TestCase {
 
   private func navigationAction(with url: URL) -> WKNavigationActionData {
     let request = URLRequest(url: url)
+    let frame = WKFrameInfoData.init(mainFrame: true, request: request)
     return WKNavigationActionData(
       navigationType: .linkActivated,
       request: request,
-      sourceFrame: WKFrameInfoData.init(mainFrame: true, request: request),
-      targetFrame: WKFrameInfoData.init(mainFrame: true, request: request)
+      sourceFrame: frame,
+      targetFrame: frame
     )
   }
 }

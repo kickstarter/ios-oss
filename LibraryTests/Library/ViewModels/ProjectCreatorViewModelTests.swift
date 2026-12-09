@@ -41,12 +41,13 @@ final class ProjectCreatorViewModelTests: TestCase {
     let messagesRequest = URLRequest(
       url: URL(string: "https://www.kickstarter.com/projects/a/b/messages/new")!
     )
+    let frame = WKFrameInfoData(mainFrame: true, request: messagesRequest)
     let policy = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .linkActivated,
         request: messagesRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: messagesRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: messagesRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     XCTAssertEqual(.cancel, policy)
@@ -68,12 +69,13 @@ final class ProjectCreatorViewModelTests: TestCase {
     let messagesRequest = URLRequest(
       url: URL(string: "https://www.kickstarter.com/projects/a/b/messages/new")!
     )
+    let frame = WKFrameInfoData(mainFrame: true, request: messagesRequest)
     let policy = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .linkActivated,
         request: messagesRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: messagesRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: messagesRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     XCTAssertEqual(.cancel, policy)
@@ -81,7 +83,7 @@ final class ProjectCreatorViewModelTests: TestCase {
     self.goToLoginTout.assertValueCount(0)
   }
 
-  func testGoToMessageDialog() {
+  func testGoToMessageDialog_doesNotEmit_onInitialLoad() {
     AppEnvironment.login(AccessTokenEnvelope(accessToken: "deadbeef", user: User.template))
 
     let project = Project.template
@@ -94,28 +96,38 @@ final class ProjectCreatorViewModelTests: TestCase {
     let creatorBioRequest = URLRequest(
       url: URL(string: "https://www.kickstarter.com/projects/a/b/creator_bio")!
     )
-    var policy = self.vm.inputs.decidePolicy(
+    let frame = WKFrameInfoData(mainFrame: true, request: creatorBioRequest)
+    let policy = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .other,
         request: creatorBioRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: creatorBioRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: creatorBioRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     XCTAssertEqual(.allow, policy)
 
     self.goToMessageDialogContext.assertValues([])
     self.goToMessageDialogSubject.assertValues([])
+  }
+
+  func testGoToMessageDialog_emits() {
+    AppEnvironment.login(AccessTokenEnvelope(accessToken: "deadbeef", user: User.template))
+
+    let project = Project.template
+    self.vm.inputs.configureWith(project: project)
+    self.vm.inputs.viewDidLoad()
 
     let messagesRequest = URLRequest(
       url: URL(string: "https://www.kickstarter.com/projects/a/b/messages/new")!
     )
-    policy = self.vm.inputs.decidePolicy(
+    let frame = WKFrameInfoData(mainFrame: true, request: messagesRequest)
+    let policy = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .linkActivated,
         request: messagesRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: messagesRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: messagesRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     XCTAssertEqual(.cancel, policy)
@@ -134,12 +146,13 @@ final class ProjectCreatorViewModelTests: TestCase {
     let projectRequest = URLRequest(
       url: URL(string: "https://www.kickstarter.com/projects/creator/a-fun-project")!
     )
+    let frame = WKFrameInfoData(mainFrame: true, request: projectRequest)
     _ = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .linkActivated,
         request: projectRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: projectRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: projectRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     self.goBackToProject.assertDidEmitValue()
@@ -155,18 +168,19 @@ final class ProjectCreatorViewModelTests: TestCase {
     let linkRequest = URLRequest(
       url: URL(string: "https://www.kickstarter.com/projects/creator/about")!
     )
+    let frame = WKFrameInfoData(mainFrame: true, request: linkRequest)
     _ = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .linkActivated,
         request: linkRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: linkRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: linkRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     self.goBackToProject.assertDidNotEmitValue()
   }
 
-  func testGoToSafariBrowser() {
+  func testGoToSafariBrowser_doesNotEmit_onInitialLoad() {
     let project = Project.template
     self.vm.inputs.configureWith(project: project)
     self.vm.inputs.viewDidLoad()
@@ -176,27 +190,35 @@ final class ProjectCreatorViewModelTests: TestCase {
     let creatorBioRequest = URLRequest(
       url: URL(string: "https://www.kickstarter.com/projects/a/b/creator_bio")!
     )
-    var policy = self.vm.inputs.decidePolicy(
+    let frame = WKFrameInfoData(mainFrame: true, request: creatorBioRequest)
+    let policy = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .other,
         request: creatorBioRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: creatorBioRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: creatorBioRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     XCTAssertEqual(.allow, policy)
 
     self.goToSafariBrowser.assertValues([])
+  }
+
+  func testGoToSafariBrowser_emits() {
+    let project = Project.template
+    self.vm.inputs.configureWith(project: project)
+    self.vm.inputs.viewDidLoad()
 
     let googleRequest = URLRequest(
       url: URL(string: "http://www.google.com")!
     )
-    policy = self.vm.inputs.decidePolicy(
+    let frame = WKFrameInfoData(mainFrame: true, request: googleRequest)
+    let policy = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .linkActivated,
         request: googleRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: googleRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: googleRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     XCTAssertEqual(.cancel, policy)
@@ -218,12 +240,13 @@ final class ProjectCreatorViewModelTests: TestCase {
     let googleRequest = URLRequest(
       url: URL(string: "https://www.google.com")!
     )
+    let frame = WKFrameInfoData(mainFrame: true, request: googleRequest)
     let policy = self.vm.inputs.decidePolicy(
       forNavigationAction: WKNavigationActionData(
         navigationType: .linkActivated,
         request: googleRequest,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: googleRequest),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: googleRequest)
+        sourceFrame: frame,
+        targetFrame: frame
       )
     )
     XCTAssertEqual(.cancel, policy)

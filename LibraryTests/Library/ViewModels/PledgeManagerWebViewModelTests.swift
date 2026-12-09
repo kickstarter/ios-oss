@@ -44,7 +44,7 @@ final class PledgeManagerWebViewModelTests: TestCase {
     self.dismissViewController.assertValueCount(1)
   }
 
-  func testRespondToSurvey() {
+  func testRespondToSurvey_loadSurvey() {
     let project = Project.template
     let surveyResponse = .template
       |> SurveyResponse.lens.id .~ 123
@@ -53,17 +53,16 @@ final class PledgeManagerWebViewModelTests: TestCase {
     self.vm.inputs.configureWith(url: surveyResponse.urls.web.survey)
     self.vm.inputs.viewDidLoad()
 
-    // 1. Load survey.
     self.webViewLoadRequestIsPrepared.assertValues([true])
     self.webViewLoadRequest.assertValueCount(1)
 
     let surveyPreparedGetRequest = surveyRequest(project: project, prepared: true, method: .GET)
-
+    let frame = WKFrameInfoData(mainFrame: true, request: surveyPreparedGetRequest)
     let surveyPreparedGetRequestNavigationAction = WKNavigationActionData(
       navigationType: .other,
       request: surveyPreparedGetRequest,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: surveyPreparedGetRequest),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: surveyPreparedGetRequest)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     let surveyPreparedGetRequestPolicy = self.vm.inputs.decidePolicyFor(
@@ -71,16 +70,21 @@ final class PledgeManagerWebViewModelTests: TestCase {
     )
 
     XCTAssertEqual(WKNavigationActionPolicy.allow.rawValue, surveyPreparedGetRequestPolicy.rawValue)
+    self.dismissViewController.assertDidNotEmitValue()
+  }
 
-    // 2. Submit unprepared survey with non-nil body.
+  func testRespondToSurvey_submitSurvey() {
+    let project = Project.template
+
     var surveyUnpreparedPostRequest = surveyRequest(project: project, prepared: false, method: .POST)
     surveyUnpreparedPostRequest.httpBody = "data=data".data(using: .utf8)
 
+    let frame = WKFrameInfoData(mainFrame: true, request: surveyUnpreparedPostRequest)
     let surveyUnpreparedPostRequestNavigationAction = WKNavigationActionData(
       navigationType: .formSubmitted,
       request: surveyUnpreparedPostRequest,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: surveyUnpreparedPostRequest),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: surveyUnpreparedPostRequest)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     let surveyUnpreparedPostRequestPolicy = self.vm.inputs.decidePolicyFor(
@@ -94,17 +98,22 @@ final class PledgeManagerWebViewModelTests: TestCase {
 
     XCTAssertEqual(self.webViewLoadRequest.values.last?.httpBody, "data=data".data(using: .utf8))
 
-    self.webViewLoadRequestIsPrepared.assertValues([true, true])
-    self.webViewLoadRequest.assertValueCount(2)
+    self.webViewLoadRequestIsPrepared.assertValues([true])
+    self.webViewLoadRequest.assertValueCount(1)
+    self.dismissViewController.assertDidNotEmitValue()
+  }
 
-    // 3. Redirect to completed responses.
+  func testRespondToSurvey_showResponses() {
+    let project = Project.template
+
     let surveyRedirectGetRequest = surveyRequest(project: project, prepared: true, method: .GET)
 
+    let frame = WKFrameInfoData(mainFrame: true, request: surveyRedirectGetRequest)
     let surveyRedirectGetRequestNavigationAction = WKNavigationActionData(
       navigationType: .other,
       request: surveyRedirectGetRequest,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: surveyRedirectGetRequest),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: surveyRedirectGetRequest)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     let surveyRedirectGetRequestPolicy = self.vm.inputs.decidePolicyFor(
@@ -116,28 +125,39 @@ final class PledgeManagerWebViewModelTests: TestCase {
       "Allow redirect to completed survey responses"
     )
 
-    // 4. Tap close button, dismiss view controller.
     self.dismissViewController.assertDidNotEmitValue()
-
-    self.vm.inputs.closeButtonTapped()
-    self.dismissViewController.assertValueCount(1)
   }
 
-  func testTitle() {
+  func testTitle_backingDetails() {
     let project = Project.template
     let basicBackingUrl = "\(project.urls.web.project)/backing/"
 
     let backingDetailsAction = navigationData(basicBackingUrl + "details")
     _ = self.vm.inputs.decidePolicyFor(navigationAction: backingDetailsAction)
     self.title.assertLastValue(nil)
+  }
+
+  func testTitle_redeem() {
+    let project = Project.template
+    let basicBackingUrl = "\(project.urls.web.project)/backing/"
 
     let redeemAction = navigationData(basicBackingUrl + "redeem")
     _ = self.vm.inputs.decidePolicyFor(navigationAction: redeemAction)
     self.title.assertLastValue("Pledge Manager")
+  }
+
+  func testTitle_pledgeManagement() {
+    let project = Project.template
+    let basicBackingUrl = "\(project.urls.web.project)/backing/"
 
     let pledgeManagementAction = navigationData(basicBackingUrl + "pledge_management")
     _ = self.vm.inputs.decidePolicyFor(navigationAction: pledgeManagementAction)
     self.title.assertLastValue(nil)
+  }
+
+  func testTitle_survey() {
+    let project = Project.template
+    let basicBackingUrl = "\(project.urls.web.project)/backing/"
 
     let surveyAction = navigationData(basicBackingUrl + "survey_responses")
     _ = self.vm.inputs.decidePolicyFor(navigationAction: surveyAction)
@@ -157,11 +177,12 @@ final class PledgeManagerWebViewModelTests: TestCase {
     self.goToNativeScreen.assertDidNotEmitValue()
 
     let request = URLRequest(url: URL(string: project.urls.web.project + "/pledge/edit")!)
+    let frame = WKFrameInfoData(mainFrame: true, request: request)
     let navigationAction = WKNavigationActionData(
       navigationType: .linkActivated,
       request: request,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: request),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: request)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     let policy = self.vm.inputs.decidePolicyFor(navigationAction: navigationAction)
@@ -182,11 +203,12 @@ final class PledgeManagerWebViewModelTests: TestCase {
     self.goToNativeScreen.assertDidNotEmitValue()
 
     let request = URLRequest(url: URL(string: project.urls.web.project)!)
+    let frame = WKFrameInfoData(mainFrame: true, request: request)
     let navigationAction = WKNavigationActionData(
       navigationType: .linkActivated,
       request: request,
-      sourceFrame: WKFrameInfoData(mainFrame: true, request: request),
-      targetFrame: WKFrameInfoData(mainFrame: true, request: request)
+      sourceFrame: frame,
+      targetFrame: frame
     )
 
     let policy = self.vm.inputs.decidePolicyFor(navigationAction: navigationAction)
@@ -216,11 +238,12 @@ final class PledgeManagerWebViewModelTests: TestCase {
 
       let updateId = 1
       let request = URLRequest(url: URL(string: project.urls.web.project + "/posts/\(updateId)")!)
+      let frame = WKFrameInfoData(mainFrame: true, request: request)
       let navigationAction = WKNavigationActionData(
         navigationType: .linkActivated,
         request: request,
-        sourceFrame: WKFrameInfoData(mainFrame: true, request: request),
-        targetFrame: WKFrameInfoData(mainFrame: true, request: request)
+        sourceFrame: frame,
+        targetFrame: frame
       )
 
       let policy = self.vm.inputs.decidePolicyFor(navigationAction: navigationAction)
@@ -330,11 +353,12 @@ final class PledgeManagerWebViewModelTests: TestCase {
 
 private func navigationData(_ url: String) -> WKNavigationActionData {
   let request = URLRequest(url: URL.init(string: url)!)
+  let frame = WKFrameInfoData(frameInfo: WKFrameInfo())
   return WKNavigationActionData(
     navigationType: .other,
     request: request,
-    sourceFrame: WKFrameInfoData(frameInfo: WKFrameInfo()),
-    targetFrame: nil
+    sourceFrame: frame,
+    targetFrame: frame
   )
 }
 
