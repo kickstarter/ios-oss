@@ -20,10 +20,6 @@
         "enabled" : false,
         "key" : "OS_ACTIVITY_MODE",
         "value" : "disable"
-      },
-      {
-        "key" : "SNAPSHOT_TESTING_RECORD",
-        "value" : "failed"
       }
     ],
     "performanceAntipatternCheckerEnabled" : true,
